@@ -3,7 +3,12 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
-## 26/11/2026 — MS CELL: pré-cadastro marcado como enviado e fora do portal (só diagnóstico, nada alterado)
+## 26/11/2026 — MS CELL: pré-cadastro marcado como enviado e fora do portal (avisos corrigidos, no ar)
+
+- **Produção:** commit `3e1301d` na `main`, deploy conferido 26/11 por dry (`?dry=1` com `Bearer WEBHOOK_SECRET`; o
+  `CRON_SECRET` local dá 401): `fase3-destravada` → 17 presos, 13 `ja_lancados`, 0 novos; `espelho-portal` →
+  28 em `pre_cadastro_nao_chegou` (MS CELL e Imports dv já dentro). Nenhum card/dado de loja foi alterado (sem prova).
+- **Não visto:** a rodada real das 16h de 27/11 fechando os avisos falsos abertos; o digest de 3h chegando a Aldo/Nei.
 
 - Caso: MS CELL (47.691.598/0001-76, opp 66398). "Abrir form" clicado 26/11 10h06; fora do portal por CNPJ, raiz e
   telefone (API 17h22, 1.083 registros). Na conversa (25/11 16h31) o lojista disse que já tinha feito pré-análise
@@ -22,7 +27,11 @@
   `[PRE_CAD_NAO_CHEGOU]` (fala da VictorIA) **segue em 24h**. O aviso fecha sozinho sem depender do marcador; os de
   LOJA NOVA ficam fora desse fechamento. Efeito colateral: "Resolvido" sem o CNPJ chegar volta em 6h (soneca), não 24h.
 - **Em aberto (Aldo):** perguntar ao Mauricio sobre MS CELL e VIPCELL (CNPJ já existe por outro parceiro?); proposta
-  de cobrança diária à AIVA dos CNPJs enviados e não registrados (não implementada).
+  de cobrança diária à AIVA dos CNPJs enviados e não registrados (não implementada; Aldo disse "só o push" em 26/11).
+  Desenho sugerido: lista diária só quando houver pendência (+3h fora do portal), enviada a Aldo/Nei pra encaminhar
+  no grupo Track <> AIVA; pedir ao Mauricio que a API devolva recusa na entrada com motivo.
+- **Em aberto (Nei):** reenviar o formulário do MS CELL e conferir após o próximo minuto 38.
+- A planilha `docs/Pre-cadastro-nao-chegou-AIVA-2026-11-26.xlsx` está **fora do git** (não commitada).
 
 ## 26/11/2026 — novidades do Flexfone no prompt e nas mensagens automáticas (no ar)
 
