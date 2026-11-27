@@ -34,17 +34,28 @@ const { data: manuaisRaw } = await sb
   .like('conteudo', '%manual via painel%')
   .gte('enviado_em', desde)
   .order('enviado_em', { ascending: false })
-  .limit(150)
-console.log('fonte A (Enviar info):', manuaisRaw?.length ?? 0, 'respostas manuais')
+  .limit(1000)
+// Registro de template ("[Info pendente (…)]" / "[Template Follow Up …]") sem texto
+// depois do rótulo não ensina nada e custava uma chamada de API cada (rodada 27/11:
+// 367 manuais na janela, 19 com texto). A skill manda pular os vazios.
+const manuais = (manuaisRaw ?? []).filter((m) => String(m.conteudo ?? '').replace(/^\[[^\]]*\]\s*/, '').trim().length > 20)
+console.log('fonte A (Enviar info):', manuaisRaw?.length ?? 0, 'respostas manuais,', manuais.length, 'com texto')
 
 // ── FONTE B: avanços de status recentes ──────────────────────────────────────
+// --desdeB ISO: janela própria da fonte B (a skill fixa 14 dias; a fonte A vai desde a última rodada).
+// --statusB a,b: restringe os status (ex.: tirar LOJA_FINALIZADA_E_VENDENDO quando o espelho moveu em massa).
+// --limiteB N: teto de leads (padrão 40).
+const arg = (nome) => { const i = args.indexOf(nome); return i >= 0 ? args[i + 1] : null }
+const desdeB = arg('--desdeB') ?? desde
+const statusB = arg('--statusB')?.split(',') ?? AVANCO
+const limiteB = Number(arg('--limiteB') ?? 40)
 const { data: avancosRaw } = await sb
   .from('sdr_leads')
   .select('id, nome, telefone, status, status_alterado_em')
-  .in('status', AVANCO)
-  .gte('status_alterado_em', desde)
+  .in('status', statusB)
+  .gte('status_alterado_em', desdeB)
   .order('status_alterado_em', { ascending: false })
-  .limit(40)
+  .limit(limiteB)
 console.log('fonte B (avanços):', avancosRaw?.length ?? 0, 'leads avançaram de etapa')
 
 async function janela(leadId, ateIso, n = 10) {
@@ -105,7 +116,7 @@ Na dúvida entre marcar e não marcar, NÃO marque — o objetivo é pegar o tex
 
 const resultado = { desde, fonteA: [], fonteB: [] }
 
-for (const m of manuaisRaw ?? []) {
+for (const m of manuais) {
   if (!m.lead_id) continue
   const ctx = await janela(m.lead_id, m.enviado_em, 10)
   if (!ctx || ctx.length < 40) continue
