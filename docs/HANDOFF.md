@@ -3,6 +3,19 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 27/11/2026 — 12 lojas da lista "pré-cadastro não chegou" já eram cadastradas na AIVA (Carol)
+
+- A Carol (AIVA) respondeu a lista: 12 CNPJs já existem na AIVA, com ID (5637 Lb Cell, 7539 Street Cell, 7595 Central
+  Tech, 7777 Minas, 7778 Peninha, 7905 ML Cell, 7972 SmartTech, 8015 JR Imports, 8025 VIPCELL matriz, 8258 Imports dv,
+  8725 JB Smartphones, 8826 Center Tech). Isso confirma a hipótese de 26/11: CNPJ que já existe na AIVA não vira
+  onboarding da Track, então a API de parceiro nunca mostra a loja.
+- Ordem do Aldo (27/11): cards movidos 49 → **51 Loja Finalizada e Vendendo** (o funil 15 não tem "Loja Ativa"),
+  avisos `pre_cadastro_nao_chegou`/`fase3_destravada` fechados, `rid` gravado em `sdr_registros_cnpj`. Webhook conferido:
+  12 em LOJA_FINALIZADA_E_VENDENDO, relógio da consultoria iniciado, alerta 🏆 a Aldo/Nei, 0 aviso aberto.
+- **Em aberto:** 17 CNPJs da lista que a Carol não citou (inclui Central do Eletrônico, MS CELL, Esmeraldas, filial
+  VIPCELL 63.946.037/0001-27). Perguntar se ela conferiu. Também não se sabe se as 12 estão na carteira da Track ou de
+  outro parceiro/Odres (comissão). Planilha `docs/Pre-cadastro-nao-chegou-AIVA-2026-11-26.xlsx` tem a coluna da Carol.
+
 ## 26/11/2026 — MS CELL: pré-cadastro marcado como enviado e fora do portal (avisos corrigidos, no ar)
 
 - **Produção:** commit `3e1301d` na `main`, deploy conferido 26/11 por dry (`?dry=1` com `Bearer WEBHOOK_SECRET`; o
