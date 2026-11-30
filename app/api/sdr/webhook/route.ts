@@ -2482,6 +2482,17 @@ export async function POST(req: NextRequest) {
         }
         const faltantesFase1 = Object.entries(camposFase1)
           .filter(([, { fieldId, dadosKey }]) => {
+            // HC Tech (28/10/2026): o lojista respondeu "Sim" à pergunta do CNPJ, o modelo gravou
+            // cnpj_matriz=Sim e, como "não vazio" bastava, a pré-aprovação saiu sem CNPJ. A conferência
+            // da Receita também não pega (só roda com 14 dígitos). CNPJ só conta como preenchido se
+            // tiver 14 dígitos e fechar o dígito verificador, no Evo ou no acumulado.
+            if (dadosKey === 'cnpj_matriz') {
+              const ehCnpj = (v: unknown) => {
+                const d = String(v ?? '').replace(/\D/g, '')
+                return d.length === 14 && cnpjDvValido(d)
+              }
+              return !ehCnpj(formsPreCheck[fieldId]) && !ehCnpj(dadosMergedCheck[dadosKey])
+            }
             const evoVazio = !formsPreCheck[fieldId]?.toString().trim()
             const supaVazio = !dadosMergedCheck[dadosKey]?.toString().trim()
             return evoVazio && supaVazio
