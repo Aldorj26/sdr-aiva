@@ -3,6 +3,29 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 30/11/2026 — destilador parado 7 semanas + pré-aprovação sem CNPJ (trava no ar)
+
+- **Destilador (`aiva-destilador-semanal`, sexta 10h05):** ligado, mas sem rodada concluída de 09/10 a 27/11. As
+  rodadas agendadas morrem num pedido de permissão sem ninguém pra aprovar (status "succeeded" engana; a prova é a
+  linha `RODADA:` em `docs/destilador-enviar-info.log`). Rodada de 27/11 12h12 fechou com o Aldo presente: fonte A
+  (respostas do Nei) cobriu a janela toda, 0 gravadas; fonte B (leads que avançaram) só 13/11→27/11, 1 'boa' gravada
+  (Conserta Smart). **Avanços de 09/10 a 13/11 não foram minerados** (limite de 40 leads em `scripts/destilador-rodada.mjs`).
+- **Em aberto (Aldo):** liberar as permissões da tarefa agendada, senão 04/12 trava de novo. Parqueados da rodada sem
+  decisão: SSFIX (assistência que também vende entra?), Chagascell, Zion Tech/Top Case, MS CELL; de outubro: biometria
+  negada, erro "Não foi possível carregar os dados do CNPJ", My Tech, prazos do Nei.
+- **Caso HC Tech → trava do CNPJ (commit `866e721`, push feito 30/11; deploy não conferido):** o lojista respondeu
+  "Sim" à pergunta do CNPJ, o modelo gravou `cnpj_matriz=Sim` e a pré-aprovação saiu sem CNPJ, porque "não vazio"
+  bastava. Agora `cnpj_matriz` só conta com 14 dígitos e DV válido (`app/api/sdr/webhook/route.ts` ~2484, `cnpjDvValido`).
+- **Varredura: 4 lojas na Pré-aprovação/Cadastro sem CNPJ válido.** Corrigidas em 30/11, em silêncio (0 mensagens):
+  HC Tech (opp 19409) → etapa 47, INTERESSADO, "Sim" apagado do CNPJ e do telefone; Breno iPhone (opp 6043, mandou
+  CPF) → lead NAO_QUALIFICADO, card não moveu (encerrado no Evo desde 17/06, `OPP_002`). Marcador
+  `[PRE_SEM_CNPJ_CORRIGIDO:<ISO>]` nos dois.
+- **Em aberto (Aldo/Nei confirmam o CNPJ com a loja):** Jm Celular (opp 39898, 13 dígitos, na 54 desde 15/10) e
+  AS Imports (opp 13170, 17 dígitos, na 49 desde 17/10; CNPJ provável 13653153000197 anotado no campo do telefone).
+- Script `scripts/corrigir-pre-aprovacao-sem-cnpj-2026-11-30.mjs` **não commitado** (alvos fixos, já aplicado).
+- Como retomar: `select nome, status, observacoes from sdr_leads where evotalks_opportunity_id in ('39898','13170')`;
+  rodadas do destilador em `mcp scheduled-tasks list_task_runs` + o log acima.
+
 ## 27/11/2026 — 12 lojas da lista "pré-cadastro não chegou" já eram cadastradas na AIVA (Carol)
 
 - A Carol (AIVA) respondeu a lista: 12 CNPJs já existem na AIVA, com ID (5637 Lb Cell, 7539 Street Cell, 7595 Central
