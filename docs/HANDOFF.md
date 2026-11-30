@@ -3,6 +3,49 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 30/11/2026 — 119 lojas da Track fora do portal de parceiros da AIVA (comissão em risco)
+
+- Caso trazido pelo Aldo: **Upcell** (58.267.251/0001-17, Camaquã/RS, varejo 4948). Fora da API de onboardings; na
+  nossa base como LOJA_FINALIZADA_E_VENDENDO desde 10/07; comissão paga jun–set só por "retroativo" (39 contratos,
+  R$ 1.228,10); ausente do `aiva_desempenho` e do relatório Ume de outubro.
+- Varredura (base Track × API, 1.099 cadastros, o mais antigo de 28/08): **119 CNPJs fora do portal**.
+  - 36 já tiveram comissão paga (R$ 19.702 jul–set): 7 seguem no relatório de out; **29 sumiram em out**, das quais
+    **7 ainda recebiam em set** (R$ 843,29/mês, 34 contratos; Upcell na frente) e 22 pararam em jul/ago.
+  - 83 nunca apareceram em relatório de comissão: 28 ativas na base Track, 33 pré-cadastro enviado, 22 indicadas que
+    não seguiram. 51 sem retailer ID. Uma com venda em out pelo portal (Maria Eliete Cardoso/WM Celulares, 2 vendas).
+- **Lista única pro Gerisson:** `docs/Relacao-Gerisson-comissao-e-vinculo-Track-2026-11-30.xlsx` (abas: 1 Comissão a
+  validar 29 · 2 Vínculo a conferir 83 · 3 Pagas em outubro 7). **Não enviada; o Aldo envia.** Substitui
+  `Comissao-lojas-ausentes-outubro-Gerisson-…xlsx` e, pro Gerisson, `Relacao-lojas-Track-fora-da-base-AIVA-…xlsx`
+  (esta ainda serve pro Mauricio, que cuida de onboarding). `Lojas-fora-do-portal-AIVA-…xlsx` é a visão interna.
+- Listas antigas: 18 das 119 estavam na conciliação de 45 CNPJs (13/10, todas "Encontrado"); 14 na de 49 lojas (09/11).
+  "Encontrado" não prova comissão paga (a Upcell estava lá). 99 das 119 nunca foram revisadas.
+- Combinado no WhatsApp (30/11): **Gerisson só valida comissão; onboarding/portal é com o Mauricio.** Nei lembrou que há
+  casos como a Upcell, pagos sem estar no sistema de onboarding. Vão separar por interlocutor e marcar call.
+- **Não dá pra ver daqui:** retroativo de outubro em NF separada; novembro (não fechado); se as 83 vendem sem
+  atribuição. `ume_comissoes` só tem até 2026-09 (outubro foi conferido em 09/11 pela planilha
+  `docs/Conferencia-comissao-UME-2026-10.xlsx`, não importado na tabela).
+- **Em aberto (Aldo):** enviar a lista ao Gerisson; levar ao Mauricio a inclusão das 119 no portal; importar out na
+  `ume_comissoes`. Scripts da varredura ficaram no scratchpad da sessão (recriar: cruzar `/onboardings` com
+  `sdr_registros_cnpj`, `ume_comissoes` INSIDE_SALES e `aiva_desempenho`).
+
+## 30/11/2026 — proposta de melhorias pra AIVA a partir das queixas dos lojistas
+
+- `docs/Proposta-melhorias-AIVA-atendimentos-2026-11-30.md` (não commitada) + apresentação publicada em
+  https://claude.ai/artifact/9hPZUEKioShiqXvyU6Ft7C. Causas que lideram novembro: dados bancários e login do portal
+  de vendas; biometria caiu de 31 pra 3 depois do link dedicado. **Não enviada à AIVA; o Aldo decide.**
+
+## 30/11/2026 — sondagem da API pública da AIVA: nada novo
+
+- Rodada só leitura (`node --env-file=.env.local scripts/sonda-api-aiva.mjs`): `/onboardings` com os mesmos 29 campos,
+  `/retailers/attention` com os mesmos 3 (`retailer_id`, `attention_status`, `mes`), `/tickets` igual. ~80 caminhos
+  testados, o resto 404. Tudo que existe já é consumido.
+- **Continua faltando (só o Mauricio expondo):** `retailer_performance`, `training_sessions` (0 `training_at` futuro em
+  198), `training_label` 0/1.095, motivo de reprovação, restaurar cadastro. A mensagem de 24/11 segue valendo como está.
+- Retrato: 1.095 cadastros (587 em 30/09); 341 lojas em alerta, todas com `mes` 2026-11-01 (272 antigo_sem_engajamento,
+  51 baixa_performance, 18 novo_sem_engajamento). **Conferir na virada do mês** o que o `mes` passa a devolver.
+- A sonda agora confere também alertas e tickets (chaves novas/sumidas) e conta `training_at` futuro. Não commitada.
+- `updated_since` não reconfirmado: a página veio cheia (500), não dá pra dizer se filtra.
+
 ## 30/11/2026 — destilador parado 7 semanas + pré-aprovação sem CNPJ (trava no ar)
 
 - **Destilador (`aiva-destilador-semanal`, sexta 10h05):** ligado, mas sem rodada concluída de 09/10 a 27/11. As
