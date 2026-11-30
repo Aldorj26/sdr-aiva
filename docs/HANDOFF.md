@@ -10,7 +10,18 @@
   linha `RODADA:` em `docs/destilador-enviar-info.log`). Rodada de 27/11 12h12 fechou com o Aldo presente: fonte A
   (respostas do Nei) cobriu a janela toda, 0 gravadas; fonte B (leads que avançaram) só 13/11→27/11, 1 'boa' gravada
   (Conserta Smart). **Avanços de 09/10 a 13/11 não foram minerados** (limite de 40 leads em `scripts/destilador-rodada.mjs`).
-- **Em aberto (Aldo):** liberar as permissões da tarefa agendada, senão 04/12 trava de novo. Parqueados da rodada sem
+- **Roteiro da tarefa reescrito em 30/11** (`~/.claude/scheduled-tasks/aiva-destilador-semanal/SKILL.md`, bloco "COMO
+  EXECUTAR"): um comando simples por chamada, sem `cd &&`/pipe/heredoc, leitura só por Read/Grep/Glob, arquivo só por
+  Write/Edit, se travar grava `RODADA: ... | INCOMPLETA`. Com isso sobram 4 permissões a aprovar: `Edit`, `Write`,
+  `Bash(git add:*)`, `Bash(git commit:*)`. Causas das travas antigas: 22/11 `cd ... && tail`; 11/11 saída redirecionada
+  pra fora do projeto; 27/11 manhã `cat > ... <<EOF`.
+- **Rodada de teste disparada 30/11** (sessão `local_707b7a38-a272-45d2-aad3-b9de1199e529`), rodada real (grava
+  curadoria, manda digest). **Resultado não conferido**: ver a linha `RODADA:` de 30/11 no log e se pediu permissão
+  fora das 4. Aprovação dada na sessão da rodada fica guardada na tarefa e vale pra 04/12.
+- **Em aberto (Aldo):** aprovar os pedidos na sessão da rodada (ou colar as 4 regras em
+  `sdr-aiva/.claude/settings.local.json` → `permissions.allow`); o Claude não altera as próprias permissões.
+  `C:\projetos claude\.claude\settings.local.json` tem segredos em texto puro dentro de regras de curl (chave da Brevo e
+  Bearer do webhook): apagar as linhas e trocar a chave da Brevo. Parqueados da rodada sem
   decisão: SSFIX (assistência que também vende entra?), Chagascell, Zion Tech/Top Case, MS CELL; de outubro: biometria
   negada, erro "Não foi possível carregar os dados do CNPJ", My Tech, prazos do Nei.
 - **Caso HC Tech → trava do CNPJ (commit `866e721`, push feito 30/11; deploy não conferido):** o lojista respondeu
