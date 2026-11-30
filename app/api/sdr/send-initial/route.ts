@@ -4,6 +4,7 @@ import { enviarUtilidadeOu } from '@/lib/template-utilidade'
 import { disparoInicial, NOME_D0, lojaDe } from '@/lib/template-utilidade-calc'
 import { sendTemplate, createOpportunity, linkChatToOpportunity, getOpenChatId, STAGES, checkUserExists, addOpportunityTags, TAG_IDS } from '@/lib/evotalks'
 import { isDiaUtil, rotuloHorario } from '@/lib/business-time'
+import { variantesTelefone } from '@/lib/vinculo-portal-calc'
 
 interface LeadInput {
   nome: string
@@ -70,14 +71,22 @@ export async function POST(req: NextRequest) {
       // 0a. PRÉ-VALIDAÇÃO BLACKLIST — bloqueia telefones já presentes no funil
       // em status que NÃO deveriam receber novo HSM (bot, opt-out, ativo, etc).
       // Bypass via `force: true` no body.
+      // A busca cobre as duas grafias do número (com e sem o 9º dígito): a lista de disparo e o
+      // WhatsApp nem sempre usam a mesma, e a comparação exata criava um 2º lead e mandava o convite
+      // de novo a quem já estava no funil — inclusive loja ativa (30/11/2026, 5 casos em 30 dias).
+      const grafias = [...new Set([lead.telefone, ...variantesTelefone(lead.telefone)])]
+      const { data: existentes } = await supabaseAdmin
+        .from('sdr_leads')
+        .select('id, status, nome, telefone')
+        .in('telefone', grafias)
+      const achados = existentes ?? []
+      // se o lead já existe com a outra grafia, é nela que o upsert grava (não cria um 2º lead)
+      const telefoneGravado =
+        achados.find((e) => e.telefone === lead.telefone)?.telefone ?? achados[0]?.telefone ?? lead.telefone
       if (!force) {
-        const { data: existente } = await supabaseAdmin
-          .from('sdr_leads')
-          .select('id, status, nome')
-          .eq('telefone', lead.telefone)
-          .maybeSingle()
+        const existente = achados.find((e) => STATUS_BLOQUEADOS[e.status])
 
-        if (existente && STATUS_BLOQUEADOS[existente.status]) {
+        if (existente) {
           resultados.push({
             telefone: lead.telefone,
             ok: false,
@@ -112,7 +121,7 @@ export async function POST(req: NextRequest) {
         .upsert(
           {
             nome: 'Loja',
-            telefone: lead.telefone,
+            telefone: telefoneGravado,
             cidade: lead.cidade ?? null,
             produto: 'AIVA',
             status: 'INICIO',
