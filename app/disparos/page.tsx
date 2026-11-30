@@ -85,12 +85,13 @@ export default async function DisparosPage() {
         </div>
       </div>
 
-      <Acoes pausado={estado.pausado} />
+      <Acoes pausado={estado.pausado} tetoBatido={restante <= 0} />
 
       <p style={{ fontSize: '0.78rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
         “Disparar agora” destrava a pausa (se tiver) e manda 5 lojas na hora, pra você ver que está saindo.
         O resto dos {TETO_DIA} continua saindo sozinho de 5 em 5 min até as {JANELA.ate}h. Em fim de semana,
-        feriado ou fora da janela nada é enviado, e se a entrega da Meta cair o robô pausa de novo e avisa.
+        feriado ou fora da janela nada é enviado. Se a entrega da Meta cair, o robô só avisa você e o Nei e
+        continua disparando — ele não pausa sozinho. Para parar, use o botão Pausar.
       </p>
     </main>
   )

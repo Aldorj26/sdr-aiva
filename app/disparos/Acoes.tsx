@@ -17,7 +17,9 @@ const botao: React.CSSProperties = {
   background: 'var(--card, #fff)', color: 'var(--text)', fontSize: '0.95rem', fontWeight: 600, cursor: 'pointer',
 }
 
-export default function Acoes({ pausado }: { pausado: boolean }) {
+/** `tetoBatido`: as 500 do dia já saíram — o botão de disparar fica cinza (a rodada não mandaria nada).
+ *  Retomar/Pausar continuam valendo: destravar uma pausa com o teto batido serve pro dia seguinte. */
+export default function Acoes({ pausado, tetoBatido }: { pausado: boolean; tetoBatido: boolean }) {
   const [busy, setBusy] = useState<Acao | null>(null)
   const [msg, setMsg] = useState<string | null>(null)
   const [erro, setErro] = useState(false)
@@ -57,15 +59,16 @@ export default function Acoes({ pausado }: { pausado: boolean }) {
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
       <button
         onClick={() => agir('disparar')}
-        disabled={busy !== null}
+        disabled={busy !== null || tetoBatido}
         style={{
           // `flex: 'none'` porque o pai é coluna: sem isto o `flex: 1 1 140px` do estilo base
           // estica o botão até ocupar meia tela no celular.
           ...botao, flex: 'none', minHeight: 60, fontSize: '1.05rem', border: 'none',
-          background: 'var(--accent)', color: '#fff', opacity: busy ? 0.6 : 1,
+          background: tetoBatido ? 'var(--text-muted, #9ca3af)' : 'var(--accent)', color: '#fff',
+          opacity: busy ? 0.6 : 1, cursor: tetoBatido ? 'not-allowed' : 'pointer',
         }}
       >
-        {busy === 'disparar' ? 'Disparando…' : pausado ? '🚀 Destravar e disparar agora' : '🚀 Disparar agora'}
+        {busy === 'disparar' ? 'Disparando…' : tetoBatido ? '✅ Teto do dia atingido — volta no próximo dia útil' : pausado ? '🚀 Destravar e disparar agora' : '🚀 Disparar agora'}
       </button>
 
       <div style={{ display: 'flex', gap: '0.6rem', flexWrap: 'wrap' }}>
