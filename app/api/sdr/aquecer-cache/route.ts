@@ -26,7 +26,7 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ ok: true, dry: true, blocos: system.length, chars: tamanhos, total_chars: tamanhos.reduce((a, b) => a + b, 0) })
   }
   const r = await callClaudeWithRetry({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     max_tokens: 1,
     system,
     messages: [{ role: 'user', content: 'ping' }],

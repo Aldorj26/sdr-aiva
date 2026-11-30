@@ -23,7 +23,7 @@ const ETAPA_LABEL: Record<number, string> = {
   69: 'Bot Detectado',
 }
 
-const MODEL = 'claude-sonnet-4-5'
+const MODEL = 'claude-sonnet-4-6'
 const MAX_ITERACOES = 8
 const MAX_LINHAS = 50
 const MAX_CHARS_RESULTADO = 8000

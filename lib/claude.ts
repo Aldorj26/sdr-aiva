@@ -67,7 +67,7 @@ REGRAS:
 
   const resp = await callClaudeWithRetry(
     {
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 250,
       system,
       messages: [{ role: 'user', content: `Conversa:\n${convo}` }],
@@ -438,7 +438,7 @@ ${linhas || '(sem conversa anterior)'}
 Gere o miolo agora.`
 
   const response = await callClaudeWithRetry({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     max_tokens: 200,
     system: systemPrompt,
     messages: [{ role: 'user', content: userMessage }],
@@ -547,7 +547,7 @@ Responda só com o primeiro nome OU "DESCONHECIDO". Sem explicação, sem aspas,
   let nome: string
   try {
     const response = await callClaudeWithRetry({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 30,
       system: systemPrompt,
       messages: [{ role: 'user', content: trecho }],
@@ -678,6 +678,9 @@ const CACHE_1H = { type: 'ephemeral', ttl: '1h' } as const
  *   4. bloco POR LEAD — {{nome}}, {{status_atual}}, instrução do operador (sem cache; sempre por último).
  * `porLead` ausente = prefixo puro (usado pelo /api/sdr/aquecer-cache). Mudar o texto de 1–3 invalida o cache: esperado.
  */
+const FORMATO_JSON =
+  'FORMATO DA RESPOSTA: responda SOMENTE com o objeto JSON descrito acima. O primeiro caractere da resposta é "{" e o último é "}". Nada antes, nada depois, sem bloco de código (```).'
+
 export async function montarSystemBlocks(
   produto: string | undefined,
   porLead?: { nomeDoLead: string; status: string; instrucaoSilvia?: string | null },
@@ -953,8 +956,8 @@ export async function processarMensagem(
     }
   }
 
-  // Prefill: força o Claude a começar a resposta com "{" (garante JSON)
-  messages.push({ role: 'assistant', content: '{' })
+  // Sem prefill (30/11/2026): os modelos a partir do Sonnet 4.6 recusam (400) mensagem final de
+  // assistant. O formato JSON passa a ser pedido no último bloco do system (FORMATO_JSON).
 
   // Seleciona o prompt base por produto. Default AIVA — TRIAGEM é usado pra leads
   // inbound puros (telefone novo que entrou em contato sem prospecção prévia).
@@ -967,9 +970,11 @@ export async function processarMensagem(
   // Blocos do system: base + curadoria + bloco diário (cacheados 1h) e o bloco por lead (sem cache).
   // Montados por montarSystemBlocks — a MESMA função que o /api/sdr/aquecer-cache usa pra manter o cache quente.
   const systemBlocks = await montarSystemBlocks(produto, { nomeDoLead, status, instrucaoSilvia })
+  // depois dos breakpoints de cache: não invalida o prefixo cacheado
+  systemBlocks.push({ type: 'text', text: FORMATO_JSON })
 
   const response = await callClaudeWithRetry({
-    model: 'claude-sonnet-4-5',
+    model: 'claude-sonnet-4-6',
     // 3000 (era 1024): respostas com motivo_humano longo — ex. lista de
     // colaboradores de várias lojas (caso Zé do Celular 2026-08-05) — estouravam
     // o teto e o JSON vinha truncado/inválido, derrubando o turno inteiro.
@@ -983,8 +988,8 @@ export async function processarMensagem(
     .map((b) => (b as Anthropic.TextBlock).text)
     .join('')
 
-  // Parse do JSON — o prefill já fornece o "{" inicial
-  const fullJson = `{${text}`
+  // Parse do JSON — sem prefill, a resposta já vem com o "{"; se vier sem, completa
+  const fullJson = text.includes('{') ? text : `{${text}`
   const jsonMatch = fullJson.match(/\{[\s\S]*\}/)
   if (!jsonMatch) {
     throw new Error(`Claude não retornou JSON válido: ${text.substring(0, 200)}`)

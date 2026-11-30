@@ -396,7 +396,7 @@ export async function conversarComAdmin(mensagem: string): Promise<string> {
 
   for (let turno = 0; turno < 4; turno++) {
     const resp = await callClaudeWithRetry({
-      model: 'claude-sonnet-4-5',
+      model: 'claude-sonnet-4-6',
       max_tokens: 1024,
       system: ADMIN_SYSTEM,
       tools: ADMIN_TOOLS,

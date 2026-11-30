@@ -122,7 +122,7 @@ for (const m of manuais) {
   if (!ctx || ctx.length < 40) continue
   try {
     const r = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5', max_tokens: 900, system: SYS_A,
+      model: 'claude-sonnet-4-6', max_tokens: 900, system: SYS_A,
       messages: [{ role: 'user', content: ctx }],
     })
     const t = r.content.find((b) => b.type === 'text')?.text ?? ''
@@ -137,7 +137,7 @@ for (const l of avancosRaw ?? []) {
   if (!ctx || ctx.length < 40) continue
   try {
     const r = await anthropic.messages.create({
-      model: 'claude-sonnet-4-5', max_tokens: 800, system: SYS_B,
+      model: 'claude-sonnet-4-6', max_tokens: 800, system: SYS_B,
       messages: [{ role: 'user', content: `Lead avançou para ${l.status}.\n\n${ctx}` }],
     })
     const t = r.content.find((b) => b.type === 'text')?.text ?? ''
@@ -147,7 +147,7 @@ for (const l of avancosRaw ?? []) {
     // Só a jogada aprovada precisa do passe de zona proibida — é ela que pode virar curadoria.
     if (jogada.vale_como_jogada && jogada.resposta) {
       const z = await anthropic.messages.create({
-        model: 'claude-sonnet-4-5', max_tokens: 400, system: SYS_ZONA,
+        model: 'claude-sonnet-4-6', max_tokens: 400, system: SYS_ZONA,
         messages: [{ role: 'user', content: String(jogada.resposta) }],
       })
       const zt = z.content.find((b) => b.type === 'text')?.text ?? ''
