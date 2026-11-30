@@ -3,6 +3,29 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 30/11/2026 — modelo aposentado (VictorIA parou 16h08–17h08) + nono dígito no disparo (no ar)
+
+- **Causa:** `claude-sonnet-4-5` foi aposentado em 30/11; toda chamada devolvia 404 e o lojista recebia só o
+  "volume alto de atendimentos". Caso trazido pelo Aldo: lead 553180401412 ("Boa tarde", "????" sem resposta).
+- **Correção no ar: `4039303`** — modelo `claude-sonnet-4-6` em `lib/claude.ts` (4 chamadas), `lib/assistente.ts`,
+  `lib/admin-commands.ts`, `aquecer-cache` e `scripts/destilador-rodada.mjs`. **Prefill `{` removido** (o 4.6 recusa
+  mensagem final de assistant com 400); o formato JSON é pedido no último bloco do system (`FORMATO_JSON`, depois dos
+  breakpoints de cache). Conferido no banco: resposta às 17h12 e aquecer-cache das 17h30 com 78.689 tokens de cache lidos.
+- `lib/saude-contas.ts` segue em `claude-haiku-4-5-20251001` (não aposentado). Scripts `mineracao-*` antigos não mexidos.
+- **Nono dígito, no ar: `a58b405`** — `send-initial` buscava o telefone por igualdade exata; lista sem o 9 e lead com o 9
+  viravam 2º lead + convite repetido. Agora busca as duas grafias (`variantesTelefone`) e aplica o bloqueio por status.
+  **Não visto em disparo real:** conferir a rodada de 01/12 8h (não deve nascer duplicado novo).
+- **Base:** 29 telefones com 2 cadastros (5 nos últimos 30 dias; 2 são lojas ativas: Planeta cell 5537998041810 e
+  Neo Tech 5565999060205, cada uma com um 2º lead em INICIO). **Não unificados** — decisão do Aldo.
+- **Pré-cadastro fora do portal:** 15 lojas em CADASTRO_RECEBIDO com formulário reenviado até 5× desde 04/11
+  (caso trazido: Central do Eletrônico Lion Imports, 52.972.462/0001-74, 4 reenvios). Lista em
+  `docs/Pre-cadastro-nao-chegou-AIVA-2026-11-30.xlsx` (fora do git). Mensagem para o Mauricio entregue no chat; o Aldo envia.
+- **Em aberto (Aldo/Nei):** "Reprocessar" no lead 5531980401412 (escreveu durante a queda); enviar a mensagem ao Mauricio;
+  decidir a unificação dos 29 duplicados.
+- **Próximos passos:** (1) migrar para `claude-sonnet-5-5` (substituto oficial, ~1/3 mais barato) em sessão própria: lá o
+  raciocínio fica sempre ligado e consome `max_tokens`, então as chamadas de 30/200/250 tokens precisam de ajuste e teste;
+  (2) alerta no vigia das 17h para 404 de modelo, avisando Aldo e Nei.
+
 ## 30/11/2026 — 119 lojas da Track fora do portal de parceiros da AIVA (comissão em risco)
 
 - Caso trazido pelo Aldo: **Upcell** (58.267.251/0001-17, Camaquã/RS, varejo 4948). Fora da API de onboardings; na
