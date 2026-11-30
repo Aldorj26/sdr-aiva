@@ -140,9 +140,22 @@ async function medirEntrega(agora: number, retomadoEm: string | null): Promise<E
 /** A foto BARATA pro painel: só banco (estado da pausa + duas contagens), SEM medir a entrega na Evo
  *  (~20 s, com timeout de 60 s). A página `/disparos` abre no celular e precisa ser instantânea; o
  *  diagnóstico da entrega, quando existe, já está no `motivo` da pausa. */
-export async function fotoRapida(agora = Date.now()): Promise<{ estado: Estado; saiuHoje: number; restante: number; filaPendente: number }> {
-  const [estado, saiuHoje, filaPendente] = await Promise.all([lerEstado(), contarSaiuHoje(agora), contarFilaPendente()])
-  return { estado, saiuHoje, restante: Math.max(0, TETO_DIA - saiuHoje), filaPendente }
+/** Horário (ISO) do último D+0 de hoje, ou null. Só pra tela: "teto fechado às 09h26". */
+async function ultimoEnvioHoje(agora: number): Promise<string | null> {
+  const inicioDia = `${diaBrt(agora)}T03:00:00.000Z`
+  const { data, error } = await supabaseAdmin.from('sdr_mensagens')
+    .select('enviado_em')
+    .eq('direcao', 'out').eq('template_hsm', ROTULO).gte('enviado_em', inicioDia)
+    .order('enviado_em', { ascending: false }).limit(1).maybeSingle()
+  if (error) throw new Error(`sdr_mensagens: ${error.message}`)
+  return (data?.enviado_em as string | undefined) ?? null
+}
+
+export async function fotoRapida(agora = Date.now()): Promise<{ estado: Estado; saiuHoje: number; restante: number; filaPendente: number; ultimoHoje: string | null }> {
+  const [estado, saiuHoje, filaPendente, ultimoHoje] = await Promise.all([
+    lerEstado(), contarSaiuHoje(agora), contarFilaPendente(), ultimoEnvioHoje(agora),
+  ])
+  return { estado, saiuHoje, restante: Math.max(0, TETO_DIA - saiuHoje), filaPendente, ultimoHoje }
 }
 
 /** A foto do dia. `entrega` opcional: a rodada já mediu no começo e não repete a

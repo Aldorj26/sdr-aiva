@@ -18,6 +18,12 @@ function dataBr(iso: string | null): string {
   return new Date(iso).toLocaleString('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' })
 }
 
+/** "09h26" em horário de Brasília. */
+function horaBr(iso: string | null): string {
+  if (!iso) return '—'
+  return new Date(iso).toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' }).replace(':', 'h')
+}
+
 const RELOGIO: Record<string, string> = {
   fim_de_semana: 'Fim de semana — o disparo só roda de segunda a sexta.',
   feriado: 'Feriado — o disparo não roda hoje.',
@@ -33,7 +39,7 @@ const numero: React.CSSProperties = { fontSize: '1.6rem', fontWeight: 700, lineH
 
 export default async function DisparosPage() {
   const agora = Date.now()
-  const { estado, saiuHoje, restante, filaPendente } = await fotoRapida(agora)
+  const { estado, saiuHoje, restante, filaPendente, ultimoHoje } = await fotoRapida(agora)
   // Mesma função que o cron usa, com `pausado: false` pra isolar só o relógio (a pausa tem faixa própria).
   const relogio = guardaBarata({ agoraMs: agora, pausado: false })
   const pct = Math.min(100, Math.round((saiuHoje / TETO_DIA) * 100))
@@ -60,8 +66,18 @@ export default async function DisparosPage() {
           </div>
         ) : (
           <div style={{ fontSize: '0.85rem', marginTop: 4, color: 'var(--text-muted)' }}>
-            {relogio ? RELOGIO[relogio] ?? relogio : `Na janela: o cron manda um lote a cada 5 min até as ${JANELA.ate}h.`}
-            {estado.retomado_em ? ` · último retomar: ${dataBr(estado.retomado_em)}` : ''}
+            {/* Ordem: dia sem disparo (fim de semana/feriado/fora da janela) → teto batido → rodando.
+                "Ligado desde" = o último /retomar; antes dizia "último retomar" e parecia data errada. */}
+            <div>
+              {relogio
+                ? RELOGIO[relogio] ?? relogio
+                : restante <= 0
+                  ? `Teto de hoje fechado${ultimoHoje ? ` às ${horaBr(ultimoHoje)}` : ''} — volta no próximo dia útil às ${JANELA.de}h.`
+                  : `Na janela: um lote a cada 5 min até as ${JANELA.ate}h.`}
+            </div>
+            {estado.retomado_em && (
+              <div style={{ fontSize: '0.75rem', marginTop: 2 }}>ligado desde {dataBr(estado.retomado_em).replace(':', 'h')}</div>
+            )}
           </div>
         )}
       </div>
