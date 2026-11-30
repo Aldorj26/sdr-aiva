@@ -1,0 +1,773 @@
+{
+ "conversas": {
+  "Notecell": {
+   "lead": {
+    "nome": "Notecell",
+    "status": "EM_ANALISE_AIVA",
+    "status_alterado_em": "2026-11-30T13:46:07.699623+00:00"
+   },
+   "msgs": [
+    {
+     "id": "077be9a5-ce76-4517-9229-2e080375f988",
+     "d": "out",
+     "em": "2026-11-30T12:01:12.081576+00:00",
+     "t": "Olá pessoal, aqui é a VictorIA da Track.\n\nA loja Notecell Assistência Técnica em Notebooks Celula teve uma etapa concluída: seleção para o convite da parceria AIVA de financiamento de celulares.\n\nSituação: aguardando o retorno da loja. Aprovação do cliente em 2 minutos, recebimento em 2 dias úteis e risco de inadimplência por conta da AIVA. Quer que eu te explique como funciona?\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "88d3fc5a-6a67-4bc6-9c64-7b9bb056eafd",
+     "d": "in",
+     "em": "2026-11-30T12:05:24.252866+00:00",
+     "t": "Bommdia! Porq favor me manda documentação da empresa como cnpj endereco site redes sociais! E me manda uma simulacao de como pode ser feito a parceria"
+    },
+    {
+     "id": "06a8b109-5669-49fb-b232-ac72d39439d5",
+     "d": "out",
+     "em": "2026-11-30T12:05:44.913506+00:00",
+     "t": "Bom dia! 😊\n\nClaro! O site da Track é https://www.trackcr.com.br e o Instagram https://www.instagram.com/track_tecnologia/\n\nSobre a parceria: a AIVA é um crediário pra lojas de celular — seu cliente compra parcelado (6x, 9x ou 12x mensal) e você recebe o valor em 2 dias úteis, sem risco de inadimplência. A taxa é 12% sobre o valor financiado, sem mensalidade.\n\nExemplo prático: celular de R$ 1.000 → entrada de 25% (R$ 250) que a loja recebe na hora → sobra R$ 750 financiado → você recebe R$ 660 em D+2 (os 12% saem desses R$ 750). No total embolsa R$ 910.\n\nMas antes de simular, preciso saber: vocês vendem celular aí na loja?"
+    },
+    {
+     "id": "844b1007-eb4d-418f-a451-0e760e206810",
+     "d": "in",
+     "em": "2026-11-30T12:06:24.718224+00:00",
+     "t": "Vendemos usados"
+    },
+    {
+     "id": "ce237d8e-8580-4595-9fa0-686a148f1ae8",
+     "d": "out",
+     "em": "2026-11-30T12:06:40.319097+00:00",
+     "t": "Entendi! Vocês vendem celulares usados — a AIVA funciona pra isso também, sem problema. 😊\n\nE com quem eu falo?"
+    },
+    {
+     "id": "82b7a6b8-e8b1-4b5e-b6a9-fb4b64dd9cb3",
+     "d": "in",
+     "em": "2026-11-30T12:07:17.123352+00:00",
+     "t": "Junior"
+    },
+    {
+     "id": "62e24630-d4e4-429b-b203-43c9d38023a0",
+     "d": "in",
+     "em": "2026-11-30T12:07:22.488117+00:00",
+     "t": "Proprietario"
+    },
+    {
+     "id": "b2c36e25-97de-4ecd-82e6-52425cee2698",
+     "d": "out",
+     "em": "2026-11-30T12:07:32.436425+00:00",
+     "t": "Prazer, Junior! E qual o CNPJ da loja? (são 14 dígitos)"
+    },
+    {
+     "id": "29eaf5a9-6751-45b0-9b08-8c5df04c02b4",
+     "d": "in",
+     "em": "2026-11-30T12:07:58.292733+00:00",
+     "t": "45377592000101"
+    },
+    {
+     "id": "7ee594e8-a923-4272-8e45-e2a56ac52075",
+     "d": "out",
+     "em": "2026-11-30T12:08:14.916828+00:00",
+     "t": "Perfeito, Junior! Qual o telefone seu pra contato?"
+    },
+    {
+     "id": "2661b158-b7e0-4f58-9263-8a8103a8e9b0",
+     "d": "in",
+     "em": "2026-11-30T12:08:29.655644+00:00",
+     "t": "45999059171"
+    },
+    {
+     "id": "fee39fc5-9874-49d1-9634-6eded7355c2b",
+     "d": "out",
+     "em": "2026-11-30T12:08:44.137313+00:00",
+     "t": "Ótimo, Junior! E qual o nome da loja?"
+    },
+    {
+     "id": "52cfd923-4340-4e29-9ab4-221aa9330a35",
+     "d": "in",
+     "em": "2026-11-30T12:08:54.246973+00:00",
+     "t": "Notecell"
+    },
+    {
+     "id": "970bf563-035a-4257-a63c-fb8561bf3ea1",
+     "d": "out",
+     "em": "2026-11-30T12:09:11.949997+00:00",
+     "t": "Perfeito, Junior! Já tenho tudo pra enviar sua pré-aprovação. Nosso time analisa em até 24h e te retorno aqui."
+    },
+    {
+     "id": "eca74b7c-c6c9-4387-a641-4c5292dde3c0",
+     "d": "out",
+     "em": "2026-11-30T12:09:15.4617+00:00",
+     "t": "[Dados enviados pra planilha AIVA APROVAÇÃO via Pré Aprovação manual — opp #69144]"
+    },
+    {
+     "id": "a1ca73d1-a249-4008-95df-ac7c2311cb42",
+     "d": "out",
+     "em": "2026-11-30T12:15:58.832766+00:00",
+     "t": "Olá Junior, aqui é a VictorIA da Track.\n\nA loja Notecell teve uma etapa concluída: pré-aprovação da loja na AIVA.\n\nSituação: você não precisa fazer nada agora. O link do cadastro da AIVA chega aqui por mensagem, e é nele que você preenche os dados da loja.\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "ea3e5087-65d7-4aec-8cf4-25a01f9fc869",
+     "d": "in",
+     "em": "2026-11-30T12:17:01.636027+00:00",
+     "t": "Ok"
+    },
+    {
+     "id": "49a67209-cabd-4c22-a7a5-c694c8729d43",
+     "d": "out",
+     "em": "2026-11-30T12:17:16.087082+00:00",
+     "t": "Combinado, Junior! Qualquer dúvida, é só chamar por aqui. 😊"
+    },
+    {
+     "id": "aa629140-9c9a-4253-8a2e-e871f63cdf39",
+     "d": "in",
+     "em": "2026-11-30T12:17:30.519999+00:00",
+     "t": "Pode mandar o link"
+    },
+    {
+     "id": "f3c6d2b9-023c-4676-91c7-10484c630855",
+     "d": "out",
+     "em": "2026-11-30T12:17:46.657716+00:00",
+     "t": "Junior, o link do cadastro chega por aqui assim que o time da AIVA abrir o formulário pra loja de vocês — não tenho uma data pra te dar, mas quando chegar eu te aviso na hora. Enquanto isso, do seu lado não falta nada. 😊"
+    },
+    {
+     "id": "7c2b1214-1371-4ba5-9151-e3503960dd1f",
+     "d": "out",
+     "em": "2026-11-30T13:46:07.546866+00:00",
+     "t": "[Template (CAMPANHA) Link de Cadastro enviado — Junior]"
+    },
+    {
+     "id": "f66b7e39-eb82-40b3-b519-2760834a74b9",
+     "d": "out",
+     "em": "2026-11-30T13:46:07.546866+00:00",
+     "t": "Junior, para garantir a aprovação completa, siga os passos do cadastro até o final:\n\n✅ Preencha todos os dados da sua loja\n✅ Informe os dados bancários para receber os pagamentos das vendas\n✅ *Ao final, realize a biometria facial* — esse passo é obrigatório para liberar 100% do seu acesso\n\n📱 Se possível, faça o cadastro pelo celular para facilitar a biometria. Qualquer dúvida é só chamar!"
+    }
+   ]
+  },
+  "Biotech": {
+   "lead": {
+    "nome": "Biotech",
+    "status": "LOJA_FINALIZADA_E_VENDENDO",
+    "status_alterado_em": "2026-11-27T19:46:10.57588+00:00"
+   },
+   "msgs": [
+    {
+     "id": "4a150470-f6d5-4360-bbfc-7b4bd78a8957",
+     "d": "out",
+     "em": "2026-10-09T00:08:02.945295+00:00",
+     "t": "Estamos analisando seu cadastro, em breve retorno com novidades."
+    },
+    {
+     "id": "03522cb9-f179-4141-bebf-6daf19d4698f",
+     "d": "out",
+     "em": "2026-10-09T12:50:18.768118+00:00",
+     "t": "David, sua loja foi *pré-aprovada* pela AIVA! 🎉\n\nPra avançar pra próxima etapa, falta pouca coisa:\n\n📧 Email do sócio\n🏢 Outros CNPJs (matriz/filial), se tiver\n\nÉ rapidinho — me responde por aqui que eu já encaminho. 😊"
+    },
+    {
+     "id": "18524ff5-f83f-442f-ab73-af4eb18807a8",
+     "d": "out",
+     "em": "2026-10-09T12:50:18.768118+00:00",
+     "t": "[Template Complete o Cadastro enviado — David]"
+    },
+    {
+     "id": "bd4fccef-2eee-40b4-b19e-043312f7925f",
+     "d": "in",
+     "em": "2026-10-09T13:50:49.973956+00:00",
+     "t": "Biotechcell47@gmail.com"
+    },
+    {
+     "id": "59e75895-6334-4581-b135-d26c67e3b8b8",
+     "d": "out",
+     "em": "2026-10-09T13:51:01.105916+00:00",
+     "t": "Perfeito, David! E você tem outros CNPJs (matriz ou filial) ou só este?"
+    },
+    {
+     "id": "2aa7c379-5e5f-40f6-9c4f-7e26c694a034",
+     "d": "in",
+     "em": "2026-10-09T13:51:02.394817+00:00",
+     "t": "Só aquele cnpj"
+    },
+    {
+     "id": "eeda5ec4-5519-403b-9339-3559bda90835",
+     "d": "out",
+     "em": "2026-10-09T13:51:14.085112+00:00",
+     "t": "Tudo certo, David! Seu cadastro está completo. Agora é só aguardar nossa equipe finalizar a análise."
+    },
+    {
+     "id": "57808026-53af-45d3-885d-350e61ead9f6",
+     "d": "out",
+     "em": "2026-10-09T14:01:28.565141+00:00",
+     "t": "[Template (CAMPANHA) Link de Cadastro enviado — David]"
+    },
+    {
+     "id": "fadcf54d-d2f8-44d7-a11f-c2d3e94adaca",
+     "d": "out",
+     "em": "2026-10-09T14:01:28.565141+00:00",
+     "t": "David, para garantir a aprovação completa, siga os passos do cadastro até o final:\n\n✅ Preencha todos os dados da sua loja\n✅ Informe os dados bancários para receber os pagamentos das vendas\n✅ *Ao final, realize a biometria facial* — esse passo é obrigatório para liberar 100% do seu acesso\n\n📱 Se possível, faça o cadastro pelo celular para facilitar a biometria. Qualquer dúvida é só chamar!"
+    },
+    {
+     "id": "0410c54e-59e6-472d-8551-90a54c124df8",
+     "d": "out",
+     "em": "2026-10-12T13:01:03.412536+00:00",
+     "t": "Olá David, sua biometria foi aprovada pela AIVA ✅ Do seu lado está tudo certo: agora é a AIVA criar a sua loja no sistema. Assim que ela criar, eu te mando aqui o material do treinamento e o seu acesso chega pelo WhatsApp do número +55 21 4020-2024. Por enquanto não precisa fazer mais nada 😊"
+    },
+    {
+     "id": "c0d650f2-4ef7-49e7-9222-f21d36def1dd",
+     "d": "out",
+     "em": "2026-10-13T20:01:32.443736+00:00",
+     "t": "[Template [AIVA] Treinamento Completo enviado — David]"
+    },
+    {
+     "id": "b41c0017-8315-4142-bac2-e8bce5e7c17d",
+     "d": "out",
+     "em": "2026-10-14T17:00:39.647391+00:00",
+     "t": "Oi David, tudo bem?\nPassando pra saber se você conseguiu participar do treinamento da AIVA de quarta 14/10, 9h30. Se não deu pra participar, a próxima é sexta 16/10, 9h30 — me avisa que eu te mando o link. É só responder essa mensagem. 😊"
+    },
+    {
+     "id": "5e7dd844-ebc9-4d15-be2b-7bd92e30a640",
+     "d": "out",
+     "em": "2026-10-14T20:03:05.928717+00:00",
+     "t": "Olá David, seu acesso à AIVA foi liberado 🎉 O login e a senha vêm pelo WhatsApp do número +55 21 4020-2024 — se ainda não viu, procura essa mensagem. É só entrar em https://vendas.flexfone.com.br/login e fazer a primeira consulta, de qualquer cliente. Se não chegou ou travou em algum passo, me chama aqui que eu te ajudo!"
+    },
+    {
+     "id": "24ff6f15-25b0-4e70-9a82-b33561423983",
+     "d": "out",
+     "em": "2026-10-16T14:00:55.559459+00:00",
+     "t": "Olá David, passando pra saber se você já conseguiu entrar na AIVA 🙂 O login e a senha vêm pelo WhatsApp do número +55 21 4020-2024, e o acesso é em https://vendas.flexfone.com.br/login. Se não achou a mensagem ou travou em algum passo, me responde aqui que eu te ajudo!"
+    },
+    {
+     "id": "6dafddf5-5e7f-473a-bfcd-7e499aafc4ca",
+     "d": "in",
+     "em": "2026-10-16T15:14:30.79678+00:00",
+     "t": "Boa tarde, desculpa não ter respondido antes, tá? É porque teve uns imprevistos aqui na loja, então acabou tendo uma correria e eu não consegui parar pra fazer o treinamento. Assim que eu conseguir aqui, eu já vou conseguir fazer o treinamento e vou acessar o login também, tá?"
+    },
+    {
+     "id": "4ec01460-1ce8-4713-86c1-0e73584b5824",
+     "d": "out",
+     "em": "2026-10-16T15:14:38.884179+00:00",
+     "t": "Biotech, enquanto o treinamento não acontece, aqui vai um resumo de como funciona a parceria — pra você já ficar por dentro de tudo: 👇\n\n💰 *Taxa:* 12% por venda aprovada — única cobrança. Sem mensalidade e sem custo de ativação.\n🏷️ *Precificação:* na venda parcelada, o valor do aparelho pode ser acrescido em até *15%* sobre o seu preço à vista (explicado no vídeo do curso, na pasta de materiais).\n💵 *Repasse:* você recebe à vista, em até *2 dias úteis* após a venda.\n🛡️ *Inadimplência:* risco *zero* pra você — a AIVA assume 100%. Se o cliente atrasar, o problema é dela, não seu.\n📲 *Pro seu cliente:* aprovação em ~2 minutos, direto no Flexfone — parcelamento mensal em 6x, 9x ou 12x pela AI"
+    },
+    {
+     "id": "573c8b63-2916-45fa-be95-fcf46299345e",
+     "d": "out",
+     "em": "2026-10-16T15:15:06.411714+00:00",
+     "t": "Tranquilo, David! Sem problema nenhum. 😊\n\nSó pra te adiantar: o login e a senha do sócio chegam pelo WhatsApp do número +55 21 4020-2024 (Comunicados Aiva Pay) — procura essa mensagem por lá e clica em \"Sim, quero\". Aí você já consegue entrar em https://vendas.flexfone.com.br/login e fazer a primeira consulta.\n\nE sobre o treinamento: as próximas turmas são segunda 19/10, quarta 21/10 e sexta 23/10, sempre 9h30. Mas enquanto isso, você pode estudar pelo vídeo Curso_Treinamento que tá na pasta de materiais — ele te ensina tudo sobre como operar: https://drive.google.com/drive/folders/1t0WpRYg7b5TIb7Hbbkjg9oyMI1bGXe-w?usp=sharing\n\nQualquer dúvida, é só chamar! 😊"
+    },
+    {
+     "id": "063577fc-7a81-4a88-9692-9a6cbd390f0f",
+     "d": "out",
+     "em": "2026-10-19T14:01:18.670349+00:00",
+     "t": "Olá David, vi que o acesso da sua loja na AIVA ainda não foi usado. Quer uma ajuda pra entrar? Se a senha não chegou ou ficou em outro número, me avisa aqui que eu te ajudo!"
+    },
+    {
+     "id": "428dde31-d0f8-47f9-89d3-a9cbfc833765",
+     "d": "out",
+     "em": "2026-11-18T20:03:00.665152+00:00",
+     "t": "Olá David, aqui é a VictorIA da Track.\n\nA loja Biotech tem uma pendência registrada: nenhuma consulta de CPF registrada desde a liberação da loja.\n\nPrazo: conferência em 25/11. Me conta o que travou: o acesso não chegou, a equipe não sabe usar ou outra coisa.\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "a1fdd93e-c320-48d7-b88a-fdd82d85be81",
+     "d": "in",
+     "em": "2026-11-18T20:03:04.219896+00:00",
+     "t": "‎Bio Tech agradece seu contato. Como podemos ajudar? Quando possível retornaremos"
+    },
+    {
+     "id": "a504b62f-6407-4deb-9086-b075bf394602",
+     "d": "out",
+     "em": "2026-11-18T20:03:23.197096+00:00",
+     "t": "Oi! Tudo bem? Sou a VictorIA, da Track. Estou acompanhando o acesso da loja Biotech na AIVA — vocês já estão liberados pra vender!\n\nSó pra eu te ajudar certinho: você já recebeu seu login e senha e conseguiu entrar no Flexfone?"
+    },
+    {
+     "id": "401043ee-781e-4a70-8920-8bf89c3c52e9",
+     "d": "out",
+     "em": "2026-11-25T20:30:49.65882+00:00",
+     "t": "Olá David, aqui é a VictorIA da Track.\n\nA loja Biotech tem uma pendência registrada: nenhuma consulta de CPF registrada desde a liberação da loja.\n\nPrazo: conferência em 02/12. Se ainda não conseguiu entrar na plataforma, responde aqui que eu te ajudo com o acesso.\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "37bb6ace-792d-4863-9770-5c8ff1f1862d",
+     "d": "in",
+     "em": "2026-11-26T14:31:48.159317+00:00",
+     "t": "Bom dia"
+    },
+    {
+     "id": "c4672650-05c6-43a9-a059-cd693555a2a4",
+     "d": "out",
+     "em": "2026-11-26T14:32:07.047058+00:00",
+     "t": "Bom dia, David! Tudo bem?\n\nVi que seu acesso já foi liberado pela AIVA. Você já recebeu seu login e senha e conseguiu entrar no Flexfone?"
+    },
+    {
+     "id": "49d82fd0-7d8b-4fac-8479-439f17166505",
+     "d": "in",
+     "em": "2026-11-26T14:32:32.604003+00:00",
+     "t": "Sim"
+    },
+    {
+     "id": "ec168256-b255-4627-94eb-b3b23a1bbfa0",
+     "d": "out",
+     "em": "2026-11-26T14:32:57.452197+00:00",
+     "t": "Ótimo, David! 🎉\n\nEntão você já está dentro do Flexfone. Agora é o momento de fazer a primeira consulta de CPF — pode ser de qualquer cliente que aparecer aí.\n\nSó um toque importante: as primeiras consultas dependem do perfil de cada cliente — é normal algumas reprovarem no começo, isso NÃO significa que \"não aprova\". A regra de ouro é consultar TODO cliente: quem oferece pra todos vende mais no fim do mês.\n\nQualquer dúvida de como usar a plataforma, o vídeo Curso_Treinamento na pasta de materiais te ensina tudo: https://drive.google.com/drive/folders/1t0WpRYg7b5TIb7Hbbkjg9oyMI1bGXe-w?usp=sharing\n\nFaz a primeira consulta essa semana e me conta como foi! 😊"
+    },
+    {
+     "id": "f43dd48a-1dd4-49ea-ab60-89e467d98709",
+     "d": "in",
+     "em": "2026-11-27T19:01:34.421561+00:00",
+     "t": "Boa tarde como que eu faço pra vê os modelos disponíveis só qua eu consultar CPF"
+    },
+    {
+     "id": "0f3378de-e295-4f5f-a5fa-557e24770ce3",
+     "d": "out",
+     "em": "2026-11-27T19:02:01.355934+00:00",
+     "t": "Boa tarde, David! 😊\n\nQuando você consulta o CPF do cliente no Flexfone, o sistema já mostra automaticamente a lista de aparelhos disponíveis pro limite aprovado daquele cliente — aparece direto na tela após a aprovação.\n\nSe o cliente for aprovado, você vê os modelos que cabem no crédito dele e é só escolher o aparelho, montar o carrinho e seguir com a venda.\n\nSe tiver dúvida de como navegar na tela ou quiser ver o passo a passo certinho, o vídeo Curso_Treinamento na pasta de materiais mostra tudo: https://drive.google.com/drive/folders/1t0WpRYg7b5TIb7Hbbkjg9oyMI1bGXe-w?usp=sharing\n\nQualquer trava na plataforma, o chat dentro do Flexfone (círculo azul no canto) resolve rapidinho — atendem se"
+    },
+    {
+     "id": "67b43477-71f0-4b46-86f8-014dc961d7ac",
+     "d": "out",
+     "em": "2026-11-27T19:46:05.146089+00:00",
+     "t": "Olá David, aqui é a VictorIA da Track.\n\nA loja Biotech teve uma etapa concluída: primeiro acesso à plataforma da AIVA realizado.\n\nSituação: loja pronta pra consultar. A consulta de CPF sai em uns 2 minutos e pode ser feita pra qualquer cliente que pedir preço. Qualquer dúvida no sistema, me chama aqui.\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "f69ddbc7-180e-4b50-bed9-13eadaf71bed",
+     "d": "out",
+     "em": "2026-11-28T14:30:22.07325+00:00",
+     "t": "Olá David, aqui é a VictorIA da Track.\n\nA loja Biotech teve uma etapa concluída: entrada da loja na campanha de boas-vindas da AIVA.\n\nSituação: Sua loja entrou na campanha de boas-vindas da AIVA Nas suas 4 primeiras semanas no Flexfone, cada semana que bater a meta vale R$ 80: semana 1 e 2 = 30 consultas de CPFs diferentes cada; semana 3 = 30 consultas e 2 vendas somadas desde o início; semana 4 = 30 consultas e 6 vendas somadas. Fechando tudo (120 consultas e 6 vendas), o prêmio total vira R$ 500, pago pela AIVA junto do repasse. A sua semana 1 vai até 03/12. Dica: consulte o CPF de todo cliente que pedir preço — cada CPF novo conta!\n\nDúvidas, responda esta mensagem."
+    }
+   ]
+  },
+  "SSFIX": {
+   "lead": {
+    "nome": "SSFIX",
+    "status": "EM_ANALISE_AIVA",
+    "status_alterado_em": "2026-11-27T15:47:10.192862+00:00"
+   },
+   "msgs": [
+    {
+     "id": "6fcec31d-0fbf-45e2-9b9b-1205fb9eaec1",
+     "d": "in",
+     "em": "2026-11-27T13:04:59.415623+00:00",
+     "t": "No momento não"
+    },
+    {
+     "id": "e5b67590-8ebe-488d-b7f0-5be97d46a63a",
+     "d": "out",
+     "em": "2026-11-27T13:05:18.449582+00:00",
+     "t": "Então a AIVA seria a primeira opção de parcelado de vocês — e sem risco nenhum pra loja. Com quem eu falo?"
+    },
+    {
+     "id": "d38265af-ac83-48b1-8ca6-dbd28d47a0eb",
+     "d": "in",
+     "em": "2026-11-27T13:17:28.640324+00:00",
+     "t": "Com Sávio"
+    },
+    {
+     "id": "ad70464d-faf5-4b7c-ba4b-6e81468495b2",
+     "d": "out",
+     "em": "2026-11-27T13:17:45.848223+00:00",
+     "t": "Prazer, Sávio! E você é o dono/sócio da loja?"
+    },
+    {
+     "id": "880c52b4-044f-445e-9ede-d86c3d2adb97",
+     "d": "in",
+     "em": "2026-11-27T13:18:01.396119+00:00",
+     "t": "Dono"
+    },
+    {
+     "id": "32eacea9-c0a8-4344-b37a-50186956d4d6",
+     "d": "out",
+     "em": "2026-11-27T13:18:16.362076+00:00",
+     "t": "Perfeito, Sávio! Qual o CNPJ da loja? (são 14 dígitos)"
+    },
+    {
+     "id": "41ff4e72-d37c-4e76-893e-b36edff9d900",
+     "d": "in",
+     "em": "2026-11-27T13:31:11.17767+00:00",
+     "t": "Vocês tem alguma rede social?"
+    },
+    {
+     "id": "34c19079-1aa9-4446-bf61-75bb96ffb2b7",
+     "d": "out",
+     "em": "2026-11-27T13:31:29.291535+00:00",
+     "t": "Temos sim! O Instagram da Track é https://www.instagram.com/track_tecnologia/ 😊\n\nMas voltando ao seu cadastro: qual o CNPJ da SSFIX? (são 14 dígitos)"
+    },
+    {
+     "id": "58e51cf3-0497-4e21-94b2-7c166e445b2c",
+     "d": "in",
+     "em": "2026-11-27T13:36:40.887626+00:00",
+     "t": "Show"
+    },
+    {
+     "id": "ed0858a0-5bc5-4279-a24c-e5d3e34af6ba",
+     "d": "in",
+     "em": "2026-11-27T13:36:42.579314+00:00",
+     "t": "48.158.871/0001-64"
+    },
+    {
+     "id": "deacd7f8-5e00-4328-a1c3-8e52931c4ee0",
+     "d": "out",
+     "em": "2026-11-27T13:37:01.00258+00:00",
+     "t": "Perfeito, Sávio! Qual o seu WhatsApp? (pode ser esse mesmo se você usa ele pra trabalho)"
+    },
+    {
+     "id": "ee79ba46-6497-484b-9d74-e7713be95f6d",
+     "d": "in",
+     "em": "2026-11-27T13:38:31.514166+00:00",
+     "t": "Pode ser sim"
+    },
+    {
+     "id": "12faf1dc-9ad8-4c4b-8699-96e8b5181d69",
+     "d": "out",
+     "em": "2026-11-27T13:38:47.634557+00:00",
+     "t": "Ótimo! E qual o nome da loja?"
+    },
+    {
+     "id": "c9e08736-9c37-454e-8fb2-c94fbd0cb3a0",
+     "d": "in",
+     "em": "2026-11-27T13:39:21.064893+00:00",
+     "t": "SSFIX"
+    },
+    {
+     "id": "6dfcf795-0023-4ff9-aa25-6ccc0d4e8c19",
+     "d": "out",
+     "em": "2026-11-27T13:39:41.024594+00:00",
+     "t": "Perfeito, Sávio! Já tenho tudo pra enviar sua pré-aprovação. Nosso time analisa em até 24h e te retorno aqui."
+    },
+    {
+     "id": "4ab77fc6-70bd-4ef3-89c1-34244c227329",
+     "d": "out",
+     "em": "2026-11-27T13:39:44.951292+00:00",
+     "t": "[Dados enviados pra planilha AIVA APROVAÇÃO via Pré Aprovação manual — opp #67835]"
+    },
+    {
+     "id": "064c528e-316a-4010-9485-c1e3745917ff",
+     "d": "in",
+     "em": "2026-11-27T13:40:04.205558+00:00",
+     "t": "Assistência técnica"
+    },
+    {
+     "id": "6d63422d-bbbe-4e2a-bced-1d820e2af787",
+     "d": "in",
+     "em": "2026-11-27T13:40:08.088237+00:00",
+     "t": "Show"
+    },
+    {
+     "id": "6ddef840-e465-4f3d-9f68-4e7af35e49de",
+     "d": "out",
+     "em": "2026-11-27T13:40:20.848419+00:00",
+     "t": "Entendi, Sávio! Só pra confirmar: vocês são assistência técnica ou loja que vende celular?"
+    },
+    {
+     "id": "9b22e1cc-4909-4f56-b584-4a0c1781183d",
+     "d": "in",
+     "em": "2026-11-27T13:49:48.950698+00:00",
+     "t": "Trabalhamos com as duas opções"
+    },
+    {
+     "id": "13f3e460-8a1e-4cb8-9622-15ba1775ce1f",
+     "d": "out",
+     "em": "2026-11-27T13:50:07.52731+00:00",
+     "t": "Entendi, Sávio! Hoje a AIVA atende só lojas que *vendem* celular (não assistência técnica). Como vocês trabalham com as duas coisas, a parte de *vendas* de celular novo qualifica tranquilo!\n\nEstamos analisando seu cadastro, em breve retorno com novidades."
+    },
+    {
+     "id": "38a171b8-c93f-44f6-b4b6-3b0c7c53ddad",
+     "d": "in",
+     "em": "2026-11-27T13:50:31.971245+00:00",
+     "t": "Ok"
+    },
+    {
+     "id": "64da1951-993e-4c1f-8c6d-bb0a6e275bd3",
+     "d": "out",
+     "em": "2026-11-27T13:50:44.070428+00:00",
+     "t": "Olá Sávio, aqui é a VictorIA da Track.\n\nA loja SSFIX teve uma etapa concluída: pré-aprovação da loja na AIVA.\n\nSituação: você não precisa fazer nada agora. O link do cadastro da AIVA chega aqui por mensagem, e é nele que você preenche os dados da loja.\n\nDúvidas, responda esta mensagem."
+    },
+    {
+     "id": "e01a2421-2d32-41cd-bbba-248f22897a8b",
+     "d": "out",
+     "em": "2026-11-27T13:50:46.870186+00:00",
+     "t": "Beleza! Qualquer dúvida enquanto isso, é só chamar. 😊"
+    },
+    {
+     "id": "3e3430b0-9973-4c02-b183-db69c7ebb802",
+     "d": "in",
+     "em": "2026-11-27T13:51:45.253891+00:00",
+     "t": "Ok"
+    },
+    {
+     "id": "5df6f053-a5d7-4524-8a78-8d865576401f",
+     "d": "out",
+     "em": "2026-11-27T13:52:04.459996+00:00",
+     "t": "Beleza! Qualquer dúvida enquanto isso, é só chamar. 😊"
+    },
+    {
+     "id": "17c6a2c8-5c37-4ef2-8617-78752fb7d333",
+     "d": "in",
+     "em": "2026-11-27T13:52:23.955499+00:00",
+     "t": "Ok"
+    },
+    {
+     "id": "5dbdb99b-352c-4824-8edf-416a5c256646",
+     "d": "out",
+     "em": "2026-11-27T13:52:39.485812+00:00",
+     "t": "Beleza! Qualquer dúvida enquanto isso, é só chamar. 😊"
+    },
+    {
+     "id": "8acda554-5912-4ebd-9162-734be3e0f889",
+     "d": "out",
+     "em": "2026-11-27T15:47:10.018859+00:00",
+     "t": "[Template (CAMPANHA) Link de Cadastro enviado — Sávio]"
+    },
+    {
+     "id": "618bcd09-91d0-489f-9353-12d05ac8258c",
+     "d": "out",
+     "em": "2026-11-27T15:47:10.018859+00:00",
+     "t": "Sávio, para garantir a aprovação completa, siga os passos do cadastro até o final:\n\n✅ Preencha todos os dados da sua loja\n✅ Informe os dados bancários para receber os pagamentos das vendas\n✅ *Ao final, realize a biometria facial* — esse passo é obrigatório para liberar 100% do seu acesso\n\n📱 Se possível, faça o cadastro pelo celular para facilitar a biometria. Qualquer dúvida é só chamar!"
+    }
+   ]
+  }
+ },
+ "curadoria": [
+  {
+   "mensagem_id": "ecc6531c-3206-477f-ac9a-42f4912b964d",
+   "a": "boa",
+   "em": "2026-11-27T15:11:22.614+00:00",
+   "p": "Fantasia Conserta Smart Ns Assistência Tecmica Especializada [nome da loja indica assistência técnica]",
+   "r": "Entendi, Nathalia! Só que a AIVA funciona especificamente pra *varejo de celular* (lojas que vendem aparelhos). Pra assistência técnica a gente ainda não tem so",
+   "c": ""
+  },
+  {
+   "mensagem_id": "a8308c52-28f1-40d5-b42c-ac926a7c0ec7",
+   "a": "boa",
+   "em": "2026-10-09T14:56:07.897+00:00",
+   "p": "Vamos marca pessoalmente para eu entender melhor",
+   "r": "Ullysses, o nosso atendimento é todo por aqui por mensagem mesmo — a gente não faz visita presencial, mas consigo te explicar tudo certinho por aqui, no seu tem",
+   "c": ""
+  },
+  {
+   "mensagem_id": "78573640-c9d9-4fa7-8739-ea57fdf343c5",
+   "a": "ruim",
+   "em": "2026-10-09T14:56:07.897+00:00",
+   "p": "Oi pouca aprovacao",
+   "r": "Oi Joel! Entendi — pouca aprovação é a reclamação nº1 e eu te ajudo com isso.\n\nOlhando os números da sua loja: no mês passado vocês fizeram 17 consultas e tiver",
+   "c": "Entendo, Joel! Olhei seus números: no mês passado foram 7 aprovados em 17 consultas e 3 vendas fechadas — a aprovação tá boa, o que falta é volume. Minha sugest"
+  },
+  {
+   "mensagem_id": "fb373b6d-ab30-4b07-ae12-02166aebad58",
+   "a": "ruim",
+   "em": "2026-10-05T14:59:39.232+00:00",
+   "p": "Ainda não",
+   "r": "Sem problema, Dayane! O acesso ainda está com a AIVA — nosso time já sinalizou pra eles e quando sair chega no seu WhatsApp pelo +55 21 4020-2024 (Comunicados A",
+   "c": "Sem problema, Dayane! Sobre o acesso será liberado somente depois da confirmação da sua participação do treinamento.\n\nO acesso ainda está com a AIVA — nosso tim"
+  },
+  {
+   "mensagem_id": "a0775ee2-ee2c-4d21-896c-85b9cc7242ed",
+   "a": "boa",
+   "em": "2026-10-02T13:23:19.877+00:00",
+   "p": "Quando aparece que nenhum aparelho está disponível para a pessoa, quer dizer que não foi aprovado?",
+   "r": "Isso mesmo, Lucas! Quando aparece que nenhum aparelho está disponível, é porque o cliente não foi aprovado naquela consulta — o limite dele não foi suficiente o",
+   "c": ""
+  },
+  {
+   "mensagem_id": "410af863-5d83-4f5e-a912-eface08cfe9d",
+   "a": "boa",
+   "em": "2026-10-02T13:23:19.877+00:00",
+   "p": "Só fiz até o endereço, quando coloco o endereço ele já não aparece a próxima etapa, a tela fica branca (já tentei mais de um dispositivo)",
+   "r": "Entendi, Leonardo! A tela tá travando no endereço e não avança pro próximo passo. Tenta abrir o link do cadastro em uma aba anônima do navegador (modo privado) ",
+   "c": ""
+  },
+  {
+   "mensagem_id": "676a1818-2953-4331-877d-c6b78fd4dc99",
+   "a": "ruim",
+   "em": "2026-10-01T12:52:35.43651+00:00",
+   "p": "Podemos cadastrar Araraquara ? Ai depois eu cadastro a de São Carlos",
+   "r": "Pode sim, Anna! Me passa os dados do usuário de Araraquara:\n\n• Nome completo\n• CPF\n• E-mail\n• Telefone\n\nAí eu encaminho o cadastro dele na loja de Araraquara (C",
+   "c": "Consegue sim, Anna — e é você mesma que pede, rapidinho, por este formulário da AIVA: https://forms.gle/izjwzRDXzYWDvtEt6 — escolhe \"Cadastrar Novo Operador\", p"
+  },
+  {
+   "mensagem_id": "14e3f03f-f321-4a2d-bfb9-8e8be473903a",
+   "a": "ruim",
+   "em": "2026-10-01T12:52:35.43651+00:00",
+   "p": "O valor cai, mas quero saber antes de cair pra saber exatamente quanto que vai cair",
+   "r": "Entendi, Elton! Você quer ter visibilidade dos valores ANTES de cair na conta pra conferir certinho. Pra isso, o melhor lugar é o Relatório Financeiro dentro da",
+   "c": "Entendi, Elton! Você quer saber o valor certinho antes de cair na conta — pra isso serve o painel financeiro da AIVA. O acesso você mesmo pede neste formulário "
+  },
+  {
+   "mensagem_id": "124147e6-df08-4517-a4ed-dea291250cde",
+   "a": "boa",
+   "em": "2026-09-25T18:38:08.386+00:00",
+   "p": "Gostaria de saber se o aplicativo vai funcionar só no meu celular ou posso instalar em outro celular? Porque eu não fico sempre na loja, né? Sempre eu saio.",
+   "r": "Ótima pergunta, Luiz Alberto! O sistema AIVA funciona pelo navegador (vendas.flexfone.com.br/login) — não é app pra instalar, então você consegue acessar de qua",
+   "c": ""
+  },
+  {
+   "mensagem_id": "c2dc6b7c-47db-46df-a570-981ab335a097",
+   "a": "boa",
+   "em": "2026-09-25T18:38:08.386+00:00",
+   "p": "Meu CNPJ é MEI, não tem problema, né? Pode ser, né?",
+   "r": "Pode sim, Celso! MEI não tem problema nenhum — a gente trabalha com MEI, ME, LTDA, todos os tipos. O importante é que o CNPJ tenha pelo menos 1 ano de abertura ",
+   "c": ""
+  },
+  {
+   "mensagem_id": "379c5a5b-664a-40ce-bfe1-74b0969d987a",
+   "a": "ruim",
+   "em": "2026-09-22T23:35:38.216+00:00",
+   "p": "Sim trabalho para poucos",
+   "r": "Entendi! Então você já oferece parcelado, mas pra poucos clientes.\n\nA AIVA pode complementar o que você já tem — muitas lojas usam mais de uma opção pra aumenta",
+   "c": ""
+  },
+  {
+   "mensagem_id": "4e8f7832-9972-44bd-812c-5df0e8f62304",
+   "a": "boa",
+   "em": "2026-09-18T13:58:17.663+00:00",
+   "p": "se eu assistir o video da pasta o o login chega ?",
+   "r": "Não, Jhonata — o login chega automático depois do treinamento ao vivo, independente de você assistir o vídeo ou não. O vídeo Curso_Treinamento serve pra você *a",
+   "c": ""
+  },
+  {
+   "mensagem_id": "387611ee-9920-4385-983f-84bc2731a067",
+   "a": "ruim",
+   "em": "2026-09-16T20:48:36.214+00:00",
+   "p": "Ou o que pretendendo ganhar ? [lead confuso sobre o que é \"faturamento\"]",
+   "r": "É o faturamento atual da loja, Aluisio — o que você fatura hoje, por alto mesmo. Pode ser uma média anual aproximada, sem precisar ser exato.",
+   "c": "Faturamento saiu do fluxo em 16/09/2026 — não se pergunta mais, em fase nenhuma. Se o lojista perguntar por que a AIVA quer saber do faturamento, responda que h"
+  },
+  {
+   "mensagem_id": "d4de5667-c75a-4119-868c-2d5556ff1ef9",
+   "a": "ruim",
+   "em": "2026-09-16T18:08:31.098+00:00",
+   "p": "bom dia , qual horario do treinamento?",
+   "r": "Bom dia, Filipe! O treinamento é agendado pelo nosso time assim que finalizarem a análise do seu cadastro. Ainda não tenho data e horário definidos aqui, mas em",
+   "c": "Dias, horários e links das turmas de treinamento vêm SEMPRE do bloco \"TURMAS DE TREINAMENTO AO VIVO\" da instrução (agenda oficial do portal AIVA, que muda — em "
+  },
+  {
+   "mensagem_id": "0a5720ca-412d-466e-9745-04b73e09fc76",
+   "a": "boa",
+   "em": "2026-09-11T13:17:43.726+00:00",
+   "p": "Fiz tudo só não abriu essa parte [biometria facial]",
+   "r": "Entendi, Paulo! Você preencheu todas as 7 etapas mas a parte da biometria facial não abriu no final, é isso? Isso pode acontecer por questão de navegador ou per",
+   "c": ""
+  },
+  {
+   "mensagem_id": "739a12dd-6beb-4679-aa3a-d32b0ecf7c29",
+   "a": "boa",
+   "em": "2026-09-11T13:17:43.726+00:00",
+   "p": "Essa filial é bom colocar porque amiga?",
+   "r": "Sim, Thiago! Vale a pena incluir a filial porque cada loja vai ter sua própria operação no sistema — vendas separadas, repasses separados, usuários próprios. As",
+   "c": ""
+  },
+  {
+   "mensagem_id": "7d586ab5-2a1f-4b43-8b4c-d72939d4699a",
+   "a": "ruim",
+   "em": "2026-09-11T13:17:43.726+00:00",
+   "p": "Só apareceu isso [print da tela \"Obrigado pelo interesse!\"]",
+   "r": "Perfeito, Thiago! Essa tela de \"Obrigado pelo interesse!\" significa que você já CONCLUIU o cadastro completo — incluindo a biometria facial. O sistema registrou",
+   "c": "Opa, Thiago! Essa tela ainda NÃO é a de conclusão não — o cadastro não foi finalizado. Você precisa entrar no link de novo e seguir até o fim, porque a tela que"
+  },
+  {
+   "mensagem_id": "cb9561e0-50b9-4c39-9083-fa1d690d4a31",
+   "a": "ruim",
+   "em": "2026-09-11T13:17:43.726+00:00",
+   "p": "Já tentei de tudo",
+   "r": "Entendi, Eliabe! Se já tentou atualizar, trocar navegador e dispositivo e a tela continua travada no endereço, é problema no sistema mesmo. Vou registrar o cham",
+   "c": "Entendi, Eliabe! Pode me mandar um print da tela que tá travada? Assim eu vejo certinho o que está acontecendo e te ajudo — ou passo pro time técnico com o deta"
+  },
+  {
+   "mensagem_id": "be4ad351-61d4-4e5f-a704-4b14be2aaa7c",
+   "a": "ruim",
+   "em": "2026-09-09T12:25:30.734206+00:00",
+   "p": "Como imprimir os boletos para a cliente?",
+   "r": "",
+   "c": "Débora, a loja emite o boleto pra cliente direto no Flexfone! O passo a passo está no vídeo \"Como emitir boleto para cliente\", na pasta Clientes Flexfone: https"
+  },
+  {
+   "mensagem_id": "c7e69940-975b-4ace-a808-a831ee6162c4",
+   "a": "boa",
+   "em": "2026-09-04T13:11:16.475134+00:00",
+   "p": "Ainda não temos essa opção de vender pelo boleto",
+   "r": "Entendi, Rodrigo! Então vocês ainda não vendem no parcelado hoje — a AIVA seria justamente pra começar a oferecer essa opção pros seus clientes.\n\nNesse caso, po",
+   "c": ""
+  },
+  {
+   "mensagem_id": "b16918d1-d76d-4041-9c61-9a5e62e7dab1",
+   "a": "boa",
+   "em": "2026-09-03T19:58:02.959192+00:00",
+   "p": "Me bota pra falar com uma oessoa / Pessoa",
+   "r": "Olá Andrey, boa notícia: amanhã, quinta-feira às 9h30, tem treinamento AIVA ao vivo — e sua loja pode participar! Só tem uma condição: você precisa assinar o co",
+   "c": ""
+  },
+  {
+   "mensagem_id": "2b656d39-6270-4948-9978-dc08b18be3a9",
+   "a": "boa",
+   "em": "2026-09-03T19:57:44.109882+00:00",
+   "p": "consegue aprovar valor de 3 a 5k?",
+   "r": "Marcio, a AIVA trabalha com aparelhos de R$ 700 a R$ 2.000 — então valores de 3 a 5k não entram na faixa atual de financiamento. Pra aparelhos nessa faixa de pr",
+   "c": ""
+  },
+  {
+   "mensagem_id": "265b22c4-44b4-4064-ab95-5f60c0bfdf84",
+   "a": "boa",
+   "em": "2026-09-03T19:57:43.976052+00:00",
+   "p": "Quando Clico para alterar a UF ela vai para uma tela em branco e não carrega, já aguardei um minuto e nada, já abri em um notebook e nada de funcionar também",
+   "r": "Entendi, Marcos! Se a tela da UF trava em branco mesmo depois de aguardar e já testou em outro dispositivo, é problema no sistema mesmo — registrei o chamado pr",
+   "c": ""
+  },
+  {
+   "mensagem_id": "19af8bbc-6968-4a47-9a47-7d9ffa71d7b6",
+   "a": "boa",
+   "em": "2026-09-03T19:57:43.831354+00:00",
+   "p": "Não tem a opção de fazer biometria",
+   "r": "José Flávio, a biometria facial aparece na última etapa do cadastro, depois que você preenche os 7 passos com os dados da empresa (começa pelo CNPJ). Você já pr",
+   "c": ""
+  },
+  {
+   "mensagem_id": "06a61c51-d1d9-4361-8e1c-138cd85e4b29",
+   "a": "boa",
+   "em": "2026-09-03T19:57:43.687006+00:00",
+   "p": "Ó, gerou o link, eu mandei pro telefone dela, ela tá aqui junto comigo, nós fizemos tudo lá e deu tudo ok. E aí eu queria ver com você, a gente tá com muita urg",
+   "r": "Isso mesmo, Edson! Tem treinamento sim — te passo a próxima turma com o link certinho. Mas ó: presença na live NÃO é obrigatória pra receber o acesso — o cadast",
+   "c": ""
+  },
+  {
+   "mensagem_id": "598cebd8-799b-4e88-92b8-abe4adef6000",
+   "a": "ruim",
+   "em": "2026-08-24T23:10:39.209+00:00",
+   "p": "A jm cell agradece seu contato. Estamos fora do horário de atendimento responderemos assim que possível.",
+   "r": "Tranquilo, Luis! Quando puder, me confirma se conseguiu regularizar o quadro societário com o contador — assim que estiver ok na Receita, a gente destrava e seg",
+   "c": "acabei de avisar que resolvemos a situação do quadro societário dele e você orientou para pedir dados do contador"
+  },
+  {
+   "mensagem_id": "924059b7-bf81-42c1-a4d5-947a6601384e",
+   "a": "ruim",
+   "em": "2026-07-29T19:13:12.485+00:00",
+   "p": "Me manda seu Instagram",
+   "r": "Robert, a Track não tem Instagram de vendas — nosso canal de atendimento é aqui pelo WhatsApp mesmo.\n\nSe quiser conhecer mais sobre a gente, o site oficial é ht",
+   "c": "Robert, a Track tem Instagram, seria o https://www.instagram.com/track_tecnologia/ — entretanto o nosso canal de atendimento é aqui pelo WhatsApp mesmo.\n\nSe qui"
+  },
+  {
+   "mensagem_id": "1ba5470c-bf59-4106-93f5-ec2b881505a7",
+   "a": "ruim",
+   "em": "2026-07-07T18:12:49.963+00:00",
+   "p": "Você consegue chama ela?",
+   "r": "Eu só consigo conversar por mensagem aqui no WhatsApp mesmo, não consigo fazer ligação. Mas se você puder passar o CNPJ da matriz agora, ou pedir pra Claudia me",
+   "c": "Voce deveria pedir o numero do whatsapp da cliente e fazer um disparo da campanha pra ela, assim ja facilita o processo"
+  },
+  {
+   "mensagem_id": "a55aeeda-fdc5-4a79-b4cd-175f346a804d",
+   "a": "ruim",
+   "em": "2026-05-28T19:49:23.677+00:00",
+   "p": "Não consigo tirar a foto",
+   "r": "Oi! Sou a VictorIA, assistente digital da Track Tecnologia. Vi que você entrou em contato com a gente — já avisei o Aldo e o Nei aqui da Track e em breve um del",
+   "c": ""
+  },
+  {
+   "mensagem_id": "f2fb8a00-4ea1-4829-ac5b-9025acc4b3b3",
+   "a": "ruim",
+   "em": "2026-05-19T17:20:45.668+00:00",
+   "p": "Perfeito. Antes de continuar, consegue me enviar:\n\n• CNPJ da empresa  \n• Site oficial  \n• Contrato da operação  \n• Nome da financeira parceira  \n• LinkedIn da e",
+   "r": "Entendo a preocupação, Renan! Transparência é importante mesmo.\n\nO CNPJ da Track é 29.311.808/0001-71 (AIVA Soluções em Tecnologia Ltda). O site oficial da Trac",
+   "c": "Entendo a preocupação, Renan! Transparência é importante mesmo.\n\nO CNPJ da Track é TRACK TECNOLOGIA E INOVAÇÃO, o CNPJ é 47.050.171/0001-99, os proprietários sã"
+  },
+  {
+   "mensagem_id": "8ab79aad-8f86-410d-a890-02a1309a377a",
+   "a": "boa",
+   "em": "2026-05-15T18:47:27.957+00:00",
+   "p": "",
+   "r": "",
+   "c": ""
+  }
+ ]
+}
