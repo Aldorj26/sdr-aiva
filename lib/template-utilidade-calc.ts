@@ -42,6 +42,19 @@ export function lojaDe(nomeLead: string | null | undefined, observacoes: string 
   return limpar(varejo || nomeLead || '', 60) || 'sua loja'
 }
 
+/**
+ * {{2}} com o CNPJ junto, pro lead que tem MAIS DE UM CNPJ (Top Case, 01/12/2026): um CNPJ teve a
+ * biometria aprovada (aviso "etapa concluída") e o outro seguia pendente (3 lembretes), tudo como
+ * "a loja Top Case" — o lojista leu como cobrança de algo já feito. Com o CNPJ ele sabe de qual
+ * cadastro é. Cabe nos 60 caracteres do {{2}}: o nome é cortado, o CNPJ nunca.
+ */
+export function lojaComCnpj(loja: string, cnpj: string | null | undefined): string {
+  const d = String(cnpj ?? '').replace(/\D/g, '')
+  if (d.length !== 14) return limpar(loja, 60) || 'sua loja'
+  const sufixo = ` (CNPJ ${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)})`
+  return `${limpar(loja, 60 - sufixo.length) || 'sua loja'}${sufixo}`
+}
+
 /** Variáveis na ordem do template e o texto como o lojista lê (pra gravar em sdr_mensagens). */
 export function montar(nome: string, loja: string, m: MsgUtilidade): { vars: string[]; texto: string } {
   const n = limpar(nome, 40) || 'lojista'

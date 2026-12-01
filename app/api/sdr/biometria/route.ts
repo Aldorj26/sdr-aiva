@@ -25,7 +25,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { alertHuman } from '@/lib/evotalks'
 import { supabaseAdmin } from '@/lib/supabase'
 import { enviarCoringa } from '@/lib/template-utilidade'
-import { biometria as biometriaUtil, lojaDe } from '@/lib/template-utilidade-calc'
+import { biometria as biometriaUtil, lojaDe, lojaComCnpj } from '@/lib/template-utilidade-calc'
 import { nomeSaudacao } from '@/lib/text'
 import { loginPortal, partnerIdTrack, listarBiometriaPendenteApi, registrarLivenessSend } from '@/lib/portal-aiva'
 import { decidir, decidirNegada, lerMarcadores, remontarObs, miolo, mioloNegada, MAX_TOQUES } from '@/lib/biometria-calc'
@@ -84,6 +84,22 @@ async function executar(req: NextRequest) {
   if (error) return NextResponse.json({ ok: false, erro: error.message }, { status: 500 })
   // importados em EM_ANALISE_AIVA entram desde 02/10/2026 (não operam — ver cobranca-formulario)
   const elegiveis = (leads ?? []).filter((l) => !l.telefone.startsWith('000'))
+  // Lead com mais de um CNPJ: o lembrete diz de QUAL cadastro é (Top Case, 01/12/2026 — um CNPJ
+  // aprovado, o outro pendente, e as duas mensagens falavam só "a loja Top Case").
+  const cnpjsPorLead = new Map<string, Set<string>>()
+  if (elegiveis.length) {
+    const { data: todos } = await supabaseAdmin.from('sdr_registros_cnpj').select('lead_id, cnpj').in('lead_id', elegiveis.map((l) => l.id))
+    for (const r of todos ?? []) {
+      const c = soDigitos(r.cnpj)
+      if (c.length !== 14) continue
+      if (!cnpjsPorLead.has(r.lead_id)) cnpjsPorLead.set(r.lead_id, new Set())
+      cnpjsPorLead.get(r.lead_id)!.add(c)
+    }
+  }
+  const lojaDoEnvio = (l: (typeof elegiveis)[number], cnpj: string) => {
+    const loja = lojaDe(l.nome, l.observacoes)
+    return (cnpjsPorLead.get(l.id)?.size ?? 0) > 1 ? lojaComCnpj(loja, cnpj) : loja
+  }
   const onbDe = (leadId: string) => {
     for (const r of regs ?? []) if (r.lead_id === leadId) { const o = porCnpj.get(soDigitos(r.cnpj)); if (o) return o }
     return null
@@ -138,7 +154,7 @@ async function executar(req: NextRequest) {
     return NextResponse.json({
       ok: true, dry: true, ...resumo,
       exemplo: fila[0] ? `Oi ${nomeSaudacao(fila[0].lead.nome, fila[0].lead.observacoes)}, tudo bem?\n${fila[0].negada ? mioloNegada(fila[0].toque, fila[0].onb.liveness_url!) : miolo(fila[0].toque, fila[0].onb.liveness_url!)} É só responder essa mensagem. 😊` : null,
-      destinatarios: fila.map((f) => ({ loja: f.lead.nome, telefone: f.lead.telefone, toque: f.toque, negada: !!f.negada, portal: f.onb.legal_name })),
+      destinatarios: fila.map((f) => ({ loja: lojaDoEnvio(f.lead, f.onb.cnpj), telefone: f.lead.telefone, toque: f.toque, negada: !!f.negada, portal: f.onb.legal_name })),
       sem_link_nomes: semLink,
     })
   }
@@ -153,7 +169,7 @@ async function executar(req: NextRequest) {
     const link = onb.liveness_url!.trim()
     const texto = negada ? mioloNegada(toque, link) : miolo(toque, link)
     try {
-      const env = await enviarCoringa(lead.telefone, { nome, loja: lojaDe(lead.nome, lead.observacoes), coringaId: TEMPLATE_ID, miolo: texto, conteudoAntigo: `Oi ${nome}, tudo bem?\n${texto} É só responder essa mensagem. 😊`, util: biometriaUtil(toque, link, negada) })
+      const env = await enviarCoringa(lead.telefone, { nome, loja: lojaDoEnvio(lead, onb.cnpj), coringaId: TEMPLATE_ID, miolo: texto, conteudoAntigo: `Oi ${nome}, tudo bem?\n${texto} É só responder essa mensagem. 😊`, util: biometriaUtil(toque, link, negada) })
       await supabaseAdmin.from('sdr_mensagens').insert({
         lead_id: lead.id, direcao: 'out',
         conteudo: env.conteudo,

@@ -171,3 +171,12 @@ test('treinamento liberado: turmas, materiais e acesso cabem num corpo so', () =
   // sem agenda: nao inventa data
   assert.match(treinamentoLiberado([], DRIVE, false, FORM).situacao, /me responde aqui que eu te passo a data e o link/)
 })
+
+test('lead com mais de um CNPJ: o {{2}} leva o CNPJ e cabe em 60 caracteres (Top Case, 01/12/2026)', async () => {
+  const { lojaComCnpj } = await import('./template-utilidade-calc.ts')
+  assert.equal(lojaComCnpj('Top Case', '45734137000108'), 'Top Case (CNPJ 45.734.137/0001-08)')
+  const longo = lojaComCnpj('Assistência Técnica e Comércio de Celulares do Centro Ltda', '45.734.137/0001-08')
+  assert.ok(longo.length <= 60 && longo.endsWith('(CNPJ 45.734.137/0001-08)'))
+  assert.equal(montar('Robson', longo, biometria(3, URL)).vars[1], longo, 'montar não pode cortar o CNPJ')
+  assert.equal(lojaComCnpj('Top Case', '123'), 'Top Case', 'CNPJ inválido não entra')
+})

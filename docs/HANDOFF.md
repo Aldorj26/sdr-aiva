@@ -3,6 +3,26 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 01/12/2026 — Top Case: lembrete de biometria depois do aviso "biometria aprovada" (lead com 2 CNPJs)
+
+- Caso (opp 10125, lead 5517992009197): o lead tem dois CNPJs. A filial 39.748.060/0001-22 já estava aprovada no
+  portal; ao ser vinculada em 25/11 o card foi pra 97 e saiu "biometria aprovada, do seu lado está tudo certo".
+  A matriz 45.734.137/0001-08 seguia pendente e levou os 3 lembretes (25, 27 e 30/11 16h), todos como "a loja
+  Top Case". A matriz foi aprovada em 30/11 18h38, depois do último lembrete. **Hoje os dois estão aprovados**
+  (`biometria_aprovada`, sem RID); os lembretes pararam (esgotado) e o aviso do painel foi fechado em 01/12.
+- Varredura: 45 leads com lembrete desde 15/10. Só a Top Case recebeu lembrete depois do aviso de aprovada; os 19
+  que seguem em análise sem aviso estão pendentes de fato no portal. 56 leads têm mais de um CNPJ.
+- **Correção local, NÃO commitada nem publicada (texto ao lojista, espera o OK do Aldo):** lead com mais de um CNPJ
+  recebe o lembrete com o CNPJ no nome da loja (`lojaComCnpj` em `lib/template-utilidade-calc.ts`, usado em
+  `app/api/sdr/biometria/route.ts`). `test:utilidade` 14/14, `tsc` limpo.
+- **Aviso ao Robson enviado em 01/12 12h58 BRT** (aprovado pelo Aldo): modelo 86, "reconhecimento facial aprovado
+  pela AIVA nos dois CNPJs… pode desconsiderar o lembrete de ontem". Portal conferido antes do envio (os dois
+  `aprovado`, sem `retailer_id`). Evo respondeu `success`; gravado em `sdr_mensagens` com o rótulo
+  `aiva_biometria_aprovada`. Envio avulso, por script fora do repo.
+- **Em aberto (Aldo):** (1) publicar a correção (commit por nome de arquivo + push); (2) decidir se o aviso da etapa 97
+  também leva o CNPJ e deixa de dizer "do seu lado está tudo certo" quando outro CNPJ do lead segue pendente
+  (`AVISO_ETAPA_UTIL[97]`, enviado por `app/api/sdr/opportunity-stage/route.ts`; não mexido).
+
 ## 30/11/2026 — modelo aposentado (VictorIA parou 16h08–17h08) + nono dígito no disparo (no ar)
 
 - **Causa:** `claude-sonnet-4-5` foi aposentado em 30/11; toda chamada devolvia 404 e o lojista recebia só o
