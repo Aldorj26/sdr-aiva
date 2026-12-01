@@ -36,6 +36,7 @@ import { flag } from '@/lib/req-flags'
 import { listarOnboardingsApi } from '@/lib/portal-aiva'
 import { leadsBloqueadosPorLimite } from '@/lib/limite-originacao'
 import { listarAlertasApi } from '@/lib/regua-alerta'
+import { lojaDe as lojaDoLead } from '@/lib/template-utilidade-calc'
 import {
   classificar, trilhaDoLead, lerMarcadores, decidir, camposToque, camposReconhecimento, renderToque, renderReconhecimento,
   gravarEstado, encerrarEstado, limparCampo, PRIORIDADE, NOME_TRILHA, ROTULO_TOQUE, ROTULO_RECONHECIMENTO,
@@ -202,7 +203,7 @@ export async function GET(req: NextRequest) {
     const socio = (l.observacoes ?? '').match(/nome_socio=([^|\]]+)/)?.[1]?.trim()
     return limparCampo((socio ? normalizaNome(socio) : normalizaNome(l.nome)) || 'lojista', 40)
   }
-  const lojaDe = (l: Lead) => limparCampo((l.observacoes ?? '').match(/nome_varejo=([^|\]]+)/)?.[1]?.trim() || l.nome || 'sua loja')
+  const lojaDe = (l: Lead) => limparCampo(lojaDoLead(l.nome, l.observacoes))
   const montar = (i: Item) => {
     const nome = nomeDe(i.lead), loja = lojaDe(i.lead)
     if (i.tipo === 'toque') {

@@ -86,10 +86,10 @@ test('corpo montado espelha o template aprovado', () => {
 test('nome e loja: limpos, com reserva quando faltam', () => {
   assert.equal(lojaDe('Loja do Lead', '[DADOS_COLETADOS:nome_socio=Carlos|nome_varejo=Cell Center|cnpj_matriz=1]'), 'Cell Center')
   assert.equal(lojaDe('Loja do Lead', null), 'Loja do Lead')
-  assert.equal(lojaDe(null, null), 'sua loja')
+  assert.equal(lojaDe(null, null), 'deste número')
   assert.equal(lojaDe('x'.repeat(80), null).length, 60)
   assert.equal(limpar('  a\n b\t  c  '), 'a b c')
-  assert.deepEqual(montar('', '', acessoPendente(1)).vars.slice(0, 2), ['lojista', 'sua loja'])
+  assert.deepEqual(montar('', '', acessoPendente(1)).vars.slice(0, 2), ['lojista', 'deste número'])
 })
 
 test('aviso interno: o teaser de uma linha vira a pendencia', () => {
@@ -227,4 +227,21 @@ test('biometria aprovada em lead com mais de um CNPJ: três textos (Aldo 01/12/2
   assert.deepEqual(lerParcial(obs), [B])
   assert.deepEqual(lerParcial('[INBOUND]'), [])
   assert.equal(gravarParcial(obs, []), '[INBOUND] [CAF_OK:x]')
+})
+
+test('nome genérico de lead ("Loja", "Lojista") não vira nome de loja no {{2}} (01/12/2026)', async () => {
+  const { nomeGenerico, LOJA_SEM_NOME } = await import('./template-utilidade-calc.ts')
+  for (const n of ['Loja', 'loja', ' LOJA ', 'Lojista', 'loja 2', 'A loja']) assert.ok(nomeGenerico(n), n)
+  for (const n of ['Loja Android Cell', 'Top Case', 'Lojão do Celular', 'MD']) assert.ok(!nomeGenerico(n), n)
+  assert.equal(lojaDe('Loja', null), LOJA_SEM_NOME)
+  assert.equal(lojaDe('Loja', '[DADOS_COLETADOS:nome_varejo=Infinty Tech|x=1]'), 'Infinty Tech')
+  assert.equal(lojaDe('Top Case', '[DADOS_COLETADOS:nome_varejo=loja 2]'), 'Top Case', 'nome_varejo genérico cai pro nome do lead')
+  assert.match(montar('', lojaDe('Loja', null), biometria(1, URL)).texto, /A loja deste número tem uma pendência registrada/)
+})
+
+test('nome da loja a partir da razão social do portal', async () => {
+  const { nomeLojaDoPortal } = await import('./template-utilidade-calc.ts')
+  assert.equal(nomeLojaDoPortal(['TOP CASE ACESSORIOS CELULARES LTDA']), 'Top Case Acessorios Celulares')
+  assert.equal(nomeLojaDoPortal([null, 'R. J COMERCIO DE ACESSORIOS CELULARES LTDA']), 'R. J Comercio de Acessorios Celulares')
+  assert.equal(nomeLojaDoPortal([null, '']), null)
 })

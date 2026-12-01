@@ -27,6 +27,20 @@
   Funções puras em `lib/template-utilidade-calc.ts` (`classificarCnpjs`, `biometriaAprovadaVarios`,
   `biometriaFechamento`), `test:utilidade` 15/15. **A conferir:** a frase "a AIVA cria a loja depois que os dois
   estiverem aprovados" é suposição nossa sobre matriz e filial; confirmar com a AIVA.
+- **01/12, 2º caso (Top Case Acessórios Celulares, opp 13794):** aviso de 24/11 saiu "Olá lojista… A loja Loja
+  teve uma etapa concluída". Causa: o lead se chamava "Loja" (lista do disparo sem nome do varejo) e chegou na 97
+  pelo vínculo `portal-telefone`; o nome foi corrigido à mão depois. Nada pendente do lojista (os dois CNPJs do
+  card estão com biometria aprovada, sem loja criada).
+  Varredura: 175 mensagens pra 138 leads desde 17/11 com "A loja Loja/Lojista" (151 de retomada, 15 do D+0, 7 da
+  régua, 1 de biometria aprovada); 23.967 leads AIVA têm nome genérico hoje (416 em AGUARDANDO/INTERESSADO).
+  Renomeados com prova (opp): Gold Store (2414), Kero Celular (2139), Infinty Tech (10107).
+  Sem prova: "Loja" opp 1791 (vendendo, sem CNPJ) e "loja 2" opp 6266.
+  **Correção LOCAL, não publicada (texto novo, espera o OK do Aldo):** `lojaDe` ignora nome genérico e o {{2}} vira
+  "deste número" ("A loja deste número tem uma pendência…"; antes o padrão era "sua loja", que dava "A loja sua
+  loja"); a régua de alerta passa a usar a mesma função; `avisarEtapa` busca a razão social no portal quando o
+  lead não tem nome e grava em `sdr_leads.nome`. `test:utilidade` 17/17, `tsc` limpo.
+  **Pro Aldo decidir:** o mesmo sócio tem 3 cards vivos (10125, 13794 e 10882 Top Case - Plaza, já vendendo) e um
+  CNPJ está em dois deles; 20 CNPJs da base estão em mais de um lead.
 - **Histórico da decisão:** (1) publicar a correção (commit por nome de arquivo + push); (2) decidir se o aviso da etapa 97
   também leva o CNPJ e deixa de dizer "do seu lado está tudo certo" quando outro CNPJ do lead segue pendente
   (`AVISO_ETAPA_UTIL[97]`, enviado por `app/api/sdr/opportunity-stage/route.ts`; não mexido).

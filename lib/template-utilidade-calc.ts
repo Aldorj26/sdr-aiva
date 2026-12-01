@@ -39,8 +39,17 @@ export function limpar(v: string, max = 900): string {
 /** Nome da loja pro {{2}}: `nome_varejo` do cadastro, senão o nome do lead (que é o da loja). */
 export function lojaDe(nomeLead: string | null | undefined, observacoes: string | null | undefined): string {
   const varejo = (observacoes ?? '').match(/nome_varejo=([^|\]]+)/)?.[1]?.trim()
-  return limpar(varejo || nomeLead || '', 60) || 'sua loja'
+  return [varejo, nomeLead].map((n) => limpar(n ?? '', 60)).find((n) => n && !nomeGenerico(n)) || LOJA_SEM_NOME
 }
+
+/**
+ * Nome que NÃO é nome de loja: a base do disparo tem ~24 mil leads chamados "Loja" (lista sem o nome do
+ * varejo) e o modelo saía "A loja Loja tem uma pendência…" — 175 mensagens pra 138 leads entre 17/11 e
+ * 01/12/2026 (caso Top Case Acessórios, aviso de biometria aprovada "Olá lojista… A loja Loja").
+ */
+export const nomeGenerico = (n: string | null | undefined) => /^(?:a\s+)?(?:loja|lojista|cliente|varejo)(?:\s+\d+)?$/i.test(limpar(n ?? ''))
+/** {{2}} quando não se sabe o nome: "A loja deste número tem uma pendência registrada". */
+export const LOJA_SEM_NOME = 'deste número'
 
 /**
  * {{2}} com o CNPJ junto, pro lead que tem MAIS DE UM CNPJ (Top Case, 01/12/2026): um CNPJ teve a
@@ -50,15 +59,15 @@ export function lojaDe(nomeLead: string | null | undefined, observacoes: string 
  */
 export function lojaComCnpj(loja: string, cnpj: string | null | undefined): string {
   const d = String(cnpj ?? '').replace(/\D/g, '')
-  if (d.length !== 14) return limpar(loja, 60) || 'sua loja'
+  if (d.length !== 14) return limpar(loja, 60) || LOJA_SEM_NOME
   const sufixo = ` (CNPJ ${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)})`
-  return `${limpar(loja, 60 - sufixo.length) || 'sua loja'}${sufixo}`
+  return `${limpar(loja, 60 - sufixo.length) || LOJA_SEM_NOME}${sufixo}`
 }
 
 /** Variáveis na ordem do template e o texto como o lojista lê (pra gravar em sdr_mensagens). */
 export function montar(nome: string, loja: string, m: MsgUtilidade): { vars: string[]; texto: string } {
   const n = limpar(nome, 40) || 'lojista'
-  const l = limpar(loja, 60) || 'sua loja'
+  const l = limpar(loja, 60) || LOJA_SEM_NOME
   if (m.tipo === 'pendencia') {
     const a = limpar(m.pendencia), b = limpar(m.prazo)
     return { vars: [n, l, a, b], texto: `Olá ${n}, aqui é a VictorIA da Track.\n\nA loja ${l} tem uma pendência registrada: ${a}\n\nPrazo: ${b}\n\nDúvidas, responda esta mensagem.` }
@@ -282,4 +291,16 @@ export function treinamentoLiberado(turmas: string[], materiais: string, semLoja
     ? 'O login do sócio chega pelo WhatsApp do número +55 21 4020-2024 assim que a AIVA concluir a criação da loja.'
     : `O login do sócio chega pelo WhatsApp do número +55 21 4020-2024 depois do treinamento. Logins dos vendedores: você cria no site do Flexfone, aba Colaboradores; se não achar a aba, pede em ${formVendedores}`
   return etapa('loja liberada pra etapa de treinamento da AIVA.', `${agenda} Materiais (documentos e vídeos): ${materiais} ${acesso}`)
+}
+
+/**
+ * Nome de loja a partir da razão social do portal ("TOP CASE ACESSORIOS CELULARES LTDA" → "Top Case
+ * Acessorios Celulares"), pro lead que só tem o nome genérico. Vários cadastros: fica o primeiro.
+ */
+export function nomeLojaDoPortal(razoes: Array<string | null | undefined>): string | null {
+  const r = razoes.map((x) => limpar(x ?? '')).find((x) => x && !nomeGenerico(x))
+  if (!r) return null
+  const semTipo = r.replace(/[\s,.-]+(?:LTDA|EIRELI|ME|EPP|MEI|S\/?A)\.?$/i, '').trim() || r
+  const t = semTipo.toLowerCase().replace(/(^|[\s.\-/&])([a-zà-ú])/g, (_, a: string, b: string) => a + b.toUpperCase()).replace(/\b(De|Da|Do|Das|Dos|E)\b/g, (p) => p.toLowerCase())
+  return limpar(t, 60) || null
 }

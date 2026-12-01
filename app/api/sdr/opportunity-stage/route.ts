@@ -6,7 +6,7 @@ import { enviarCoringa, enviarUtilidadeOu } from '@/lib/template-utilidade'
 
 /** Link do cadastro da AIVA (o mesmo que vai dentro do APROVACAO_TEMPLATE_VAR, lib/text.ts). */
 const LINK_CADASTRO_AIVA = 'https://retail-onboarding-hub.vercel.app/'
-import { AVISO_ETAPA_UTIL, PRE_APROVADA_UTIL, lojaDe, linkCadastro, treinamentoLiberado, classificarCnpjs, biometriaAprovadaVarios, gravarParcial } from '@/lib/template-utilidade-calc'
+import { AVISO_ETAPA_UTIL, PRE_APROVADA_UTIL, lojaDe, linkCadastro, treinamentoLiberado, classificarCnpjs, biometriaAprovadaVarios, gravarParcial, LOJA_SEM_NOME, nomeLojaDoPortal } from '@/lib/template-utilidade-calc'
 import { listarOnboardingsApi } from '@/lib/portal-aiva'
 import { normalizaNome, APROVACAO_TEMPLATE_VAR, buildAvisoMatrizMsg, buildAvisoCadastroMsg, buildAvisoColetandoComplementoMsg, buildKitPosFechamentoMsg, PRE_APROVADA_MIOLO } from '@/lib/text'
 import { extrairCnpjs } from '@/lib/pre-cadastro-form'
@@ -93,17 +93,29 @@ async function avisarEtapa(opportunityId: string | number, stageNum: number): Pr
   // se outro segue pendente, não diz "do seu lado está tudo certo". Qualquer falha (portal fora do ar,
   // CNPJ fora do portal) cai no texto de sempre — o aviso nunca deixa de sair por causa disso.
   let pendentes: string[] = []
-  if (stageNum === 97) {
+  // Lead sem nome de loja ("Loja", da lista do disparo) que chegou aqui pelo vínculo do portal: o aviso saía
+  // "Olá lojista… A loja Loja teve uma etapa concluída" (Top Case Acessórios, 24/11/2026). Pega o nome no
+  // cadastro do portal e grava no lead, pro painel e pras próximas mensagens.
+  const semNome = loja === LOJA_SEM_NOME
+  if (stageNum === 97 || semNome) {
     try {
       const { data: regs } = await supabaseAdmin.from('sdr_registros_cnpj').select('cnpj').eq('lead_id', lead.id)
       const cnpjs = [...new Set((regs ?? []).map((r) => String(r.cnpj ?? '').replace(/\D/g, '')).filter((c) => c.length === 14))]
-      if (cnpjs.length > 1) {
-        const sit = classificarCnpjs(cnpjs, await listarOnboardingsApi())
+      const onbs = cnpjs.length && (semNome || cnpjs.length > 1) ? await listarOnboardingsApi() : []
+      if (semNome) {
+        const doPortal = nomeLojaDoPortal(onbs.filter((o) => cnpjs.includes(String(o.cnpj ?? '').replace(/\D/g, ''))).map((o) => o.legal_name))
+        if (doPortal) {
+          loja = doPortal
+          await supabaseAdmin.from('sdr_leads').update({ nome: doPortal }).eq('id', lead.id)
+        }
+      }
+      if (stageNum === 97 && cnpjs.length > 1) {
+        const sit = classificarCnpjs(cnpjs, onbs)
         const v = biometriaAprovadaVarios(loja, sit.aprovados, sit.pendentes)
         if (v) { loja = v.loja; util = v.util; pendentes = v.pendentes }
       }
     } catch (e) {
-      console.warn(`[aviso-etapa-lojista] 97 com vários CNPJs: não consegui ler o portal, sai o texto padrão (opp #${opportunityId}):`, String(e).slice(0, 160))
+      console.warn(`[aviso-etapa-lojista] etapa ${stageNum}: não consegui ler o portal, sai o texto padrão (opp #${opportunityId}):`, String(e).slice(0, 160))
     }
   }
   const env = await enviarCoringa(telefone, { nome, loja, coringaId: TEMPLATE_AVISO_ETAPA, miolo: cfg.miolo, conteudoAntigo: `Olá ${nome}, ${cfg.miolo}`, util })
