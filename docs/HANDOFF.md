@@ -19,7 +19,15 @@
   pela AIVA nos dois CNPJs… pode desconsiderar o lembrete de ontem". Portal conferido antes do envio (os dois
   `aprovado`, sem `retailer_id`). Evo respondeu `success`; gravado em `sdr_mensagens` com o rótulo
   `aiva_biometria_aprovada`. Envio avulso, por script fora do repo.
-- **Em aberto (Aldo):** (1) publicar a correção (commit por nome de arquivo + push); (2) decidir se o aviso da etapa 97
+- **Publicado em 01/12:** lembrete com CNPJ (`6134995`) e, com textos aprovados pelo Aldo, o aviso de "biometria
+  aprovada" pra lead com mais de um CNPJ. Em `avisarEtapa` (etapa 97) o aviso lê o portal: um aprovado e outro
+  pendente = diz os dois CNPJs e grava `[BIO2CNPJ_PENDENTE:cnpj]`; todos aprovados = "nos N CNPJs da loja"; portal
+  fora do ar = texto de sempre. A rotina de biometria manda UM aviso de fechamento quando o último pendente é
+  aprovado e tira o marcador (campo `fechamento` na resposta, também no `?dry`). Lead com um CNPJ não muda.
+  Funções puras em `lib/template-utilidade-calc.ts` (`classificarCnpjs`, `biometriaAprovadaVarios`,
+  `biometriaFechamento`), `test:utilidade` 15/15. **A conferir:** a frase "a AIVA cria a loja depois que os dois
+  estiverem aprovados" é suposição nossa sobre matriz e filial; confirmar com a AIVA.
+- **Histórico da decisão:** (1) publicar a correção (commit por nome de arquivo + push); (2) decidir se o aviso da etapa 97
   também leva o CNPJ e deixa de dizer "do seu lado está tudo certo" quando outro CNPJ do lead segue pendente
   (`AVISO_ETAPA_UTIL[97]`, enviado por `app/api/sdr/opportunity-stage/route.ts`; não mexido).
 

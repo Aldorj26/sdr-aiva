@@ -133,6 +133,71 @@ export const AVISO_ETAPA_UTIL: Record<number, Etapa> = {
 }
 export const PRE_APROVADA_UTIL: Etapa = etapa('pré-aprovação da loja na AIVA.', 'você não precisa fazer nada agora. O link do cadastro da AIVA chega aqui por mensagem, e é nele que você preenche os dados da loja.')
 
+// ─── biometria aprovada em lead com MAIS DE UM CNPJ (Aldo 01/12/2026, caso Top Case) ─────
+// O aviso da etapa 97 dizia "do seu lado está tudo certo" com um CNPJ aprovado e o outro pendente,
+// e quando o último era aprovado não saía nada (regra de um aviso por loja). Três textos aprovados:
+//   1) um aprovado e outro(s) pendente(s)  2) todos aprovados  3) fechamento, quando o último é aprovado.
+// O fechamento só sai pra quem recebeu o texto 1 — marcador [BIO2CNPJ_PENDENTE:cnpj,cnpj] nas observações.
+const so14 = (c: unknown) => String(c ?? '').replace(/\D/g, '')
+export const fmtCnpj = (c: string) => { const d = so14(c); return `${d.slice(0, 2)}.${d.slice(2, 5)}.${d.slice(5, 8)}/${d.slice(8, 12)}-${d.slice(12)}` }
+
+/**
+ * Situação da biometria de cada CNPJ do lead no portal. Aprovado = `biometry_status=aprovado` em qualquer
+ * etapa; pendente = parado em `stage=biometria` sem aprovação. CNPJ fora do portal ou em outra etapa não
+ * entra em nenhuma das duas listas (não dá pra afirmar nada sobre ele).
+ */
+export function classificarCnpjs(cnpjsLead: string[], onbs: Array<{ cnpj?: string | null; stage?: string | null; biometry_status?: string | null }>): { aprovados: string[]; pendentes: string[] } {
+  const aprovados: string[] = [], pendentes: string[] = []
+  for (const c of [...new Set(cnpjsLead.map(so14).filter((x) => x.length === 14))]) {
+    const meus = onbs.filter((o) => so14(o.cnpj) === c)
+    if (meus.some((o) => (o.biometry_status ?? '').toLowerCase() === 'aprovado')) aprovados.push(c)
+    else if (meus.some((o) => (o.stage ?? '').toLowerCase() === 'biometria')) pendentes.push(c)
+  }
+  return { aprovados, pendentes }
+}
+
+/**
+ * Aviso da etapa 97 pro lead com mais de um CNPJ. `null` = não dá pra afirmar qual foi aprovado
+ * (quem chama cai no texto de sempre). `pendentes` devolvido = gravar o marcador do fechamento.
+ */
+export function biometriaAprovadaVarios(loja: string, aprovados: string[], pendentes: string[]): { loja: string; util: Etapa; pendentes: string[] } | null {
+  if (!aprovados.length) return null
+  if (pendentes.length) {
+    const lista = pendentes.map(fmtCnpj)
+    const falta = lista.length === 1
+      ? `O CNPJ ${lista[0]} ainda tem o reconhecimento facial pendente, e o link dele segue em outra mensagem.`
+      : `Os CNPJs ${lista.slice(0, -1).join(', ')} e ${lista[lista.length - 1]} ainda têm o reconhecimento facial pendente, e o link de cada um segue em outra mensagem.`
+    const quando = aprovados.length + pendentes.length === 2 ? 'os dois' : 'todos'
+    return {
+      loja: lojaComCnpj(loja, aprovados[0]), pendentes,
+      util: etapa('biometria aprovada pela AIVA neste CNPJ.', `este cadastro está certo do seu lado. ${falta} A AIVA cria a loja no sistema depois que ${quando} estiverem aprovados.`),
+    }
+  }
+  if (aprovados.length >= 2) return { loja, pendentes: [], util: etapa(`biometria aprovada pela AIVA nos ${aprovados.length} CNPJs da loja.`, AVISO_ETAPA_UTIL[97].situacao) }
+  // um aprovado e os demais em outra etapa (ou fora do portal): só diz de qual CNPJ é
+  return { loja: lojaComCnpj(loja, aprovados[0]), pendentes: [], util: AVISO_ETAPA_UTIL[97] }
+}
+
+/** Fechamento: o último CNPJ pendente foi aprovado. `total` = quantos CNPJs do lead estão aprovados. */
+export function biometriaFechamento(loja: string, cnpj: string, total: number): { loja: string; util: Etapa } {
+  return {
+    loja: lojaComCnpj(loja, cnpj),
+    util: etapa('biometria aprovada pela AIVA também neste CNPJ.', `agora os ${total} CNPJs estão aprovados e do seu lado está tudo certo. A AIVA cria a loja no sistema e o acesso chega pelo WhatsApp do número +55 21 4020-2024.`),
+  }
+}
+
+const RE_PARCIAL = /\s*\[BIO2CNPJ_PENDENTE:([^\]]*)\]/g
+/** CNPJs que estavam pendentes quando o texto 1 saiu (vazio = lead não espera fechamento). */
+export function lerParcial(obs: string | null | undefined): string[] {
+  const m = [...(obs ?? '').matchAll(RE_PARCIAL)][0]
+  return m ? m[1].split(',').map(so14).filter((c) => c.length === 14) : []
+}
+/** Grava (ou troca) o marcador; lista vazia = tira o marcador (fechamento enviado). */
+export function gravarParcial(obs: string | null | undefined, pendentes: string[]): string {
+  const base = (obs ?? '').replace(RE_PARCIAL, '').trim()
+  return pendentes.length ? `${base} [BIO2CNPJ_PENDENTE:${pendentes.map(so14).join(',')}]`.trim() : base
+}
+
 // ─── avisos internos (Aldo e Nei) ────────────────────────────────────────────────────────
 /** Alerta do sistema pro time: o teaser de uma linha vira a "pendência". */
 export const LOJA_INTERNA = 'Track (aviso interno)'

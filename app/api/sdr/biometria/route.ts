@@ -25,9 +25,9 @@ import { NextRequest, NextResponse } from 'next/server'
 import { alertHuman } from '@/lib/evotalks'
 import { supabaseAdmin } from '@/lib/supabase'
 import { enviarCoringa } from '@/lib/template-utilidade'
-import { biometria as biometriaUtil, lojaDe, lojaComCnpj } from '@/lib/template-utilidade-calc'
+import { biometria as biometriaUtil, lojaDe, lojaComCnpj, classificarCnpjs, biometriaFechamento, lerParcial, gravarParcial } from '@/lib/template-utilidade-calc'
 import { nomeSaudacao } from '@/lib/text'
-import { loginPortal, partnerIdTrack, listarBiometriaPendenteApi, registrarLivenessSend } from '@/lib/portal-aiva'
+import { loginPortal, partnerIdTrack, listarBiometriaPendenteApi, listarOnboardingsApi, registrarLivenessSend } from '@/lib/portal-aiva'
 import { decidir, decidirNegada, lerMarcadores, remontarObs, miolo, mioloNegada, MAX_TOQUES } from '@/lib/biometria-calc'
 import { flag } from '@/lib/req-flags'
 import { registrarAvisos } from '@/lib/avisos-painel'
@@ -148,7 +148,31 @@ async function executar(req: NextRequest) {
   // negada primeiro (notícia que o lojista não tem como saber), depois o 1º envio de quem acabou de fechar o formulário
   enviar.sort((a, b) => Number(!!b.negada) - Number(!!a.negada) || a.toque - b.toque)
   const fila = enviar.slice(0, max)
-  const resumo = { na_biometria_portal: pendentesPortal.length, leads_em_analise: elegiveis.length - negadas, negadas, enviar: enviar.length, esgotar: esgotar.length, conferir: conferir.length, sem_link: semLink.length, tocados_hoje: tocadosHoje, nada }
+
+  // 4b) fechamento do lead com mais de um CNPJ (Aldo 01/12/2026): quem recebeu "um CNPJ aprovado, outro
+  //     pendente" ([BIO2CNPJ_PENDENTE:…], gravado no aviso da etapa 97) recebe UM aviso quando o último
+  //     pendente é aprovado — antes ficava sem retorno, e a última mensagem era o lembrete (Top Case).
+  const fechar: Array<{ id: string; nome: string; telefone: string; observacoes: string | null; cnpj: string; total: number }> = []
+  let fecharErro: string | null = null
+  const { data: esperando } = await supabaseAdmin.from('sdr_leads').select('id, nome, telefone, status, observacoes')
+    .like('observacoes', '%[BIO2CNPJ_PENDENTE:%').eq('produto', 'AIVA').not('status', 'in', '(OPT_OUT,DESCARTADO,NAO_QUALIFICADO,BOT_DETECTADO)')
+  if (esperando?.length) {
+    try {
+      const onbs = await listarOnboardingsApi()
+      const { data: rs } = await supabaseAdmin.from('sdr_registros_cnpj').select('lead_id, cnpj').in('lead_id', esperando.map((l) => l.id))
+      for (const l of esperando) {
+        const eram = lerParcial(l.observacoes)
+        const sit = classificarCnpjs([...(rs ?? []).filter((r) => r.lead_id === l.id).map((r) => String(r.cnpj ?? '')), ...eram], onbs)
+        if (eram.length && eram.every((c) => sit.aprovados.includes(c)) && !sit.pendentes.length && !l.telefone.startsWith('000')) {
+          fechar.push({ id: l.id, nome: l.nome, telefone: l.telefone, observacoes: l.observacoes, cnpj: eram[eram.length - 1], total: sit.aprovados.length })
+        }
+      }
+    } catch (e) {
+      fecharErro = String(e).slice(0, 160)
+      console.warn('[biometria] fechamento: não consegui ler o portal, fica pra próxima rodada:', fecharErro)
+    }
+  }
+  const resumo = { na_biometria_portal: pendentesPortal.length, leads_em_analise: elegiveis.length - negadas, negadas, enviar: enviar.length, esgotar: esgotar.length, conferir: conferir.length, sem_link: semLink.length, tocados_hoje: tocadosHoje, nada, fechamento: { esperando: esperando?.length ?? 0, enviar: fechar.map((f) => lojaComCnpj(f.nome, f.cnpj)), erro: fecharErro } }
 
   if (dry) {
     return NextResponse.json({
@@ -187,6 +211,26 @@ async function executar(req: NextRequest) {
       const msg = err instanceof Error ? err.message : String(err)
       falhas.push(`${lead.telefone} (${lead.nome}): ${msg}`)
       console.error(`[biometria] ❌ ${lead.nome}:`, msg)
+    }
+    await new Promise((r) => setTimeout(r, 1200))
+  }
+
+  let fechados = 0
+  for (const f of fechar) {
+    if (Date.now() - inicio > TETO_TEMPO_MS) break
+    const nome = nomeSaudacao(f.nome, f.observacoes)
+    const t = biometriaFechamento(lojaDe(f.nome, f.observacoes), f.cnpj, f.total)
+    try {
+      const env = await enviarCoringa(f.telefone, { nome, loja: t.loja, coringaId: TEMPLATE_ID, miolo: `a ${t.util.etapa} ${t.util.situacao}`, conteudoAntigo: `Olá ${nome}, a ${t.util.etapa} ${t.util.situacao}`, util: t.util })
+      await supabaseAdmin.from('sdr_mensagens').insert({ lead_id: f.id, direcao: 'out', conteudo: env.conteudo, template_hsm: 'aiva_biometria_aprovada' })
+      const { data: fresco } = await supabaseAdmin.from('sdr_leads').select('observacoes').eq('id', f.id).maybeSingle()
+      await supabaseAdmin.from('sdr_leads').update({ observacoes: gravarParcial(fresco?.observacoes ?? f.observacoes, []), data_ultimo_contato: new Date().toISOString() }).eq('id', f.id)
+      fechados++
+      console.log(`[biometria] ✅ fechamento ${f.nome} (${f.telefone}) — ${f.total} CNPJs aprovados`)
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : String(err)
+      falhas.push(`${f.telefone} (${f.nome}) fechamento: ${msg}`)
+      console.error(`[biometria] ❌ fechamento ${f.nome}:`, msg)
     }
     await new Promise((r) => setTimeout(r, 1200))
   }
@@ -241,7 +285,7 @@ async function executar(req: NextRequest) {
   }
 
   console.log(`[biometria] portal=${pendentesPortal.length} elegiveis=${elegiveis.length} enviados=${enviados} esgotados=${esgotar.length} falhas=${falhas.length} links_limpos=${limpos}`)
-  return NextResponse.json({ ok: true, ...resumo, enviados, sobraram: enviar.length - enviados, falhas, avisos, links_limpos: limpos })
+  return NextResponse.json({ ok: true, ...resumo, enviados, fechados, sobraram: enviar.length - enviados, falhas, avisos, links_limpos: limpos })
 }
 
 export const GET = executar

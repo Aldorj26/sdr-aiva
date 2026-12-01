@@ -180,3 +180,51 @@ test('lead com mais de um CNPJ: o {{2}} leva o CNPJ e cabe em 60 caracteres (Top
   assert.equal(montar('Robson', longo, biometria(3, URL)).vars[1], longo, 'montar não pode cortar o CNPJ')
   assert.equal(lojaComCnpj('Top Case', '123'), 'Top Case', 'CNPJ inválido não entra')
 })
+
+test('biometria aprovada em lead com mais de um CNPJ: três textos (Aldo 01/12/2026)', async () => {
+  const { classificarCnpjs, biometriaAprovadaVarios, biometriaFechamento, lerParcial, gravarParcial } = await import('./template-utilidade-calc.ts')
+  const A = '39748060000122', B = '45734137000108'
+  const portal = [
+    { cnpj: '39.748.060/0001-22', stage: 'biometria', biometry_status: 'aprovado' },
+    { cnpj: '45.734.137/0001-08', stage: 'biometria', biometry_status: 'pendente' },
+    { cnpj: '11.111.111/0001-11', stage: 'formulario', biometry_status: null },
+  ]
+  // classificação: aprovado, pendente, e o que está em outra etapa ou fora do portal não entra
+  assert.deepEqual(classificarCnpjs([A, B, '11111111000111', '22222222000122'], portal), { aprovados: [A], pendentes: [B] })
+
+  // texto 1: um aprovado, outro pendente — diz os dois CNPJs e NÃO diz "tudo certo" pro lead inteiro
+  const t1 = biometriaAprovadaVarios('Top Case', [A], [B])!
+  const m1 = montar('Robson', t1.loja, t1.util)
+  assert.match(m1.texto, /A loja Top Case \(CNPJ 39\.748\.060\/0001-22\) teve uma etapa concluída: biometria aprovada pela AIVA neste CNPJ\./)
+  assert.match(m1.texto, /O CNPJ 45\.734\.137\/0001-08 ainda tem o reconhecimento facial pendente/)
+  assert.match(m1.texto, /depois que os dois estiverem aprovados/)
+  assert.doesNotMatch(m1.texto, /Não precisa fazer mais nada/)
+  assert.deepEqual(t1.pendentes, [B])
+  // dois pendentes: plural e "todos"
+  assert.match(biometriaAprovadaVarios('X', [A], [B, '11111111000111'])!.util.situacao, /Os CNPJs 45\.734\.137\/0001-08 e 11\.111\.111\/0001-11 ainda têm.*depois que todos estiverem/)
+
+  // texto 2: todos aprovados — sem CNPJ no nome, situação de sempre
+  const t2 = biometriaAprovadaVarios('Top Case', [A, B], [])!
+  assert.equal(t2.loja, 'Top Case')
+  assert.equal(t2.util.etapa, 'biometria aprovada pela AIVA nos 2 CNPJs da loja.')
+  assert.equal(t2.util.situacao, AVISO_ETAPA_UTIL[97].situacao)
+  assert.deepEqual(t2.pendentes, [])
+
+  // um aprovado e o outro em outra etapa: texto de sempre, só com o CNPJ no nome; nenhum aprovado: null
+  assert.equal(biometriaAprovadaVarios('Top Case', [A], [])!.util, AVISO_ETAPA_UTIL[97])
+  assert.equal(biometriaAprovadaVarios('Top Case', [], [B]), null)
+
+  // texto 3: fechamento
+  const t3 = biometriaFechamento('Top Case', B, 2)
+  const m3 = montar('Robson', t3.loja, t3.util)
+  assert.match(m3.texto, /A loja Top Case \(CNPJ 45\.734\.137\/0001-08\) teve uma etapa concluída: biometria aprovada pela AIVA também neste CNPJ\./)
+  assert.match(m3.texto, /agora os 2 CNPJs estão aprovados/)
+  for (const m of [m1, m3]) for (const v of m.vars) assert.ok(!/[\n\t]/.test(v) && v.length <= 900)
+
+  // marcador do fechamento: grava, lê, troca e tira sem mexer no resto das observações
+  const obs = gravarParcial('[INBOUND] [CAF_OK:x]', [B])
+  assert.equal(obs, '[INBOUND] [CAF_OK:x] [BIO2CNPJ_PENDENTE:45734137000108]')
+  assert.deepEqual(lerParcial(obs), [B])
+  assert.deepEqual(lerParcial('[INBOUND]'), [])
+  assert.equal(gravarParcial(obs, []), '[INBOUND] [CAF_OK:x]')
+})

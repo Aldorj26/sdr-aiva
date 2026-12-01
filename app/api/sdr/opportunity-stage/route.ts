@@ -6,7 +6,8 @@ import { enviarCoringa, enviarUtilidadeOu } from '@/lib/template-utilidade'
 
 /** Link do cadastro da AIVA (o mesmo que vai dentro do APROVACAO_TEMPLATE_VAR, lib/text.ts). */
 const LINK_CADASTRO_AIVA = 'https://retail-onboarding-hub.vercel.app/'
-import { AVISO_ETAPA_UTIL, PRE_APROVADA_UTIL, lojaDe, linkCadastro, treinamentoLiberado } from '@/lib/template-utilidade-calc'
+import { AVISO_ETAPA_UTIL, PRE_APROVADA_UTIL, lojaDe, linkCadastro, treinamentoLiberado, classificarCnpjs, biometriaAprovadaVarios, gravarParcial } from '@/lib/template-utilidade-calc'
+import { listarOnboardingsApi } from '@/lib/portal-aiva'
 import { normalizaNome, APROVACAO_TEMPLATE_VAR, buildAvisoMatrizMsg, buildAvisoCadastroMsg, buildAvisoColetandoComplementoMsg, buildKitPosFechamentoMsg, PRE_APROVADA_MIOLO } from '@/lib/text'
 import { extrairCnpjs } from '@/lib/pre-cadastro-form'
 import { proximasTurmas, resumoDias, rotulo } from '@/lib/turmas-treinamento'
@@ -86,9 +87,32 @@ async function avisarEtapa(opportunityId: string | number, stageNum: number): Pr
   if (!TEMPLATE_AVISO_ETAPA) return NextResponse.json({ ok: false, erro: 'AIVA_REATIVACAO_TEMPLATE_ID não configurado', status_atualizado: cfg.status })
   const socio = (lead.observacoes ?? '').match(/nome_socio=([^|\]]+)/)?.[1]
   const nome = normalizaNome(forms['da6ddf70']) || normalizaNome(socio ?? null) || normalizaNome(lead.nome) || 'lojista'
-  const env = await enviarCoringa(telefone, { nome, loja: lojaDe(lead.nome, lead.observacoes), coringaId: TEMPLATE_AVISO_ETAPA, miolo: cfg.miolo, conteudoAntigo: `Olá ${nome}, ${cfg.miolo}`, util: AVISO_ETAPA_UTIL[stageNum] })
+  let loja = lojaDe(lead.nome, lead.observacoes)
+  let util = AVISO_ETAPA_UTIL[stageNum]
+  // Biometria aprovada em lead com MAIS DE UM CNPJ (Top Case, 01/12/2026): o aviso diz de qual CNPJ é e,
+  // se outro segue pendente, não diz "do seu lado está tudo certo". Qualquer falha (portal fora do ar,
+  // CNPJ fora do portal) cai no texto de sempre — o aviso nunca deixa de sair por causa disso.
+  let pendentes: string[] = []
+  if (stageNum === 97) {
+    try {
+      const { data: regs } = await supabaseAdmin.from('sdr_registros_cnpj').select('cnpj').eq('lead_id', lead.id)
+      const cnpjs = [...new Set((regs ?? []).map((r) => String(r.cnpj ?? '').replace(/\D/g, '')).filter((c) => c.length === 14))]
+      if (cnpjs.length > 1) {
+        const sit = classificarCnpjs(cnpjs, await listarOnboardingsApi())
+        const v = biometriaAprovadaVarios(loja, sit.aprovados, sit.pendentes)
+        if (v) { loja = v.loja; util = v.util; pendentes = v.pendentes }
+      }
+    } catch (e) {
+      console.warn(`[aviso-etapa-lojista] 97 com vários CNPJs: não consegui ler o portal, sai o texto padrão (opp #${opportunityId}):`, String(e).slice(0, 160))
+    }
+  }
+  const env = await enviarCoringa(telefone, { nome, loja, coringaId: TEMPLATE_AVISO_ETAPA, miolo: cfg.miolo, conteudoAntigo: `Olá ${nome}, ${cfg.miolo}`, util })
   await supabaseAdmin.from('sdr_mensagens').insert({ lead_id: lead.id, direcao: 'out', conteudo: env.conteudo, template_hsm: cfg.rotulo })
-  await supabaseAdmin.from('sdr_leads').update({ data_ultimo_contato: new Date().toISOString() }).eq('id', lead.id)
+  // Só marca a espera do fechamento se o texto de "um aprovado, outro pendente" SAIU (pelo coringa antigo não sai).
+  const comMarcador = pendentes.length && env.viaUtilidade
+    ? { observacoes: gravarParcial((await supabaseAdmin.from('sdr_leads').select('observacoes').eq('id', lead.id).maybeSingle()).data?.observacoes ?? lead.observacoes, pendentes) }
+    : {}
+  await supabaseAdmin.from('sdr_leads').update({ ...comMarcador, data_ultimo_contato: new Date().toISOString() }).eq('id', lead.id)
   console.log(`[aviso-etapa-lojista] ${cfg.rotulo} → ${telefone} (opp #${opportunityId})`)
   return NextResponse.json({ ok: true, aviso_enviado: cfg.rotulo, status_atualizado: cfg.status, telefone })
 }
