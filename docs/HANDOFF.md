@@ -3,6 +3,24 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 02/12/2026 — plano pro Maurício (reunião 03/12 14h) e consulta da Bw10 Repair
+
+- **Nenhum código, prompt ou automação mudou.** Nada enviado a lojista, time ou AIVA.
+- **Plano pra reunião:** doc "Plano para o Maurício: pré-cadastros e avisos de outro parceiro" em
+  https://claude.ai/artifact/AwX9eeULv6kmxgWg8pNKK2 (privado até o Aldo compartilhar) e PDF em
+  `docs/Plano-Mauricio-pre-cadastro-outro-parceiro-2026-12-02.pdf` (fora do git; layout não conferido visualmente).
+  Cobre 21 CNPJs contestados: 11 com aviso no mesmo dia em que entraram no nosso portal, 5 com reserva que começa
+  no dia do nosso envio e 5 em que tínhamos o CNPJ antes da reserva. Traz 4 hipóteses e 6 passos de verificação.
+  Anexo citado: `docs/precadastro-emails-iury-2026-12-01-v2.xlsx`.
+- **Antes da reunião (Aldo):** confirmar com o Nei se há envio em duplicidade (planilha + formulário, ou os dois
+  logins); a linha da Center Tech pode sair do plano. Ficaram fora do plano os 14 CNPJs não contestados e as 119
+  lojas fora do portal.
+- **Bw10 Repair (61.245.532/0001-83, opp 59318):** não é dos 21. Reserva de outro parceiro válida até 28/11
+  (início calculado 29/10), nosso primeiro contato em 06/11 14h39. Recebeu 7 avisos iguais (4 ao Nei, 3 ao Aldo,
+  último 23/11 15h00). Card em Cadastro Recebido, `[PRE_CAD_NAO_CHEGOU:23/11 15h00]`, sem RID, fora do portal em
+  01/12. Reserva vencida e nenhum envio depois: reenviar o formulário é o teste (decisão do Aldo/Nei).
+- **Em aberto (Aldo):** os itens da seção de 01/12 (tarde) abaixo continuam valendo.
+
 ## 01/12/2026 (tarde) — e-mails do Iury (pré-cadastro), tickets e reunião com a AIVA em 03/12 14h
 
 - **Nenhum código, prompt ou automação mudou nesta parte da sessão.** Só leitura (Gmail, Drive, portal, banco).
