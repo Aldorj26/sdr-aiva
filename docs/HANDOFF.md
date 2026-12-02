@@ -3,6 +3,46 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 01/12/2026 (tarde) — e-mails do Iury (pré-cadastro), tickets e reunião com a AIVA em 03/12 14h
+
+- **Nenhum código, prompt ou automação mudou nesta parte da sessão.** Só leitura (Gmail, Drive, portal, banco).
+- **E-mails automáticos "Pré-cadastro de Varejo" (iury.barbosa@ume.com.br):** só existem 3 assuntos: "CNPJ já
+  cadastrado", "CNPJ reservado" (outro parceiro até dd/mm) e "CNPJ já reservado por você" (reserva de 30 dias).
+  Não existe e-mail de aprovado; o sucesso é silencioso.
+- **Planilha: `docs/precadastro-emails-iury-2026-12-01-v2.xlsx`** (fora do git). Caixa do Aldo (entrada + lixeira)
+  + planilha do Nei (208 e-mails): 392 e-mails, 159 CNPJs. Pelo último e-mail: 95 já cadastrado, 34 reservado por
+  nós, 30 outro parceiro. A v1 (`…-2026-12-01.xlsx`) tem só a caixa do Aldo.
+- **35 CNPJs já receberam "outro parceiro":** A 11 (entraram no NOSSO portal no mesmo dia do aviso: aviso
+  indevido) · B 6 (reserva de outro venceu, depois entrou no nosso) · C 5 (reserva de outro começa no dia do nosso
+  envio, nunca entrou no nosso portal: Edson Cell, Ismacel, Universo On, Esmeraldas, Central do Eletrônico) ·
+  D 5 (tínhamos o CNPJ antes da reserva: World Cell, Center Tech, Clínica do Celular, RAS Informática, Mais Case
+  Cell) · E 8 (outro reservou antes do nosso primeiro contato).
+- **Achado pra reunião:** em ~20 casos o aviso de "outro parceiro" chegou no mesmo minuto do nosso clique no
+  formulário (ex.: Oz Celulares, clique 11h22, aviso 11h23, criado no nosso portal 11h38). Leitura nossa, não
+  provada: o aviso é disparado pelo nosso próprio envio; no grupo C o cadastro se perdeu do lado da AIVA.
+- **Aldo × Nei:** nenhum caso de um login "reservado por você" e o outro "outro parceiro" na mesma reserva; a
+  hipótese de os dois logins se bloquearem não se confirmou nem foi descartada.
+- **CNPJs dos e-mails do Nei fora da base (6, todos "já cadastrado"):** 21.667.312/0001-23, 37.027.895/0001-68,
+  41.238.442/0001-58, 56.917.205/0001-90, 60.438.480/0001-07, 68.458.085/0001-90. Com registro e sem lead: Olivercell,
+  DHtech e Pulse, FC Celulares, Gold Store Cotia.
+- **Ressalvas da planilha:** início da reserva é calculado (validade − 30 dias); "nosso envio" = hora do aviso
+  `aiva_loja_pre_aprovada`; 10 e-mails da lixeira (04/11, ao Nei) não abriram; grupo D sem data de envio de setembro.
+- **Esmeraldas (50.231.457/0001-85, opp 57069):** CNPJ dado 25/11 14h30, card em Cadastro Recebido 14h45, clique no
+  formulário registrado 29/11 11h42; fora do nosso portal; Iury diz reservado por outro parceiro até 25/12. O mesmo
+  CNPJ está em card antigo (opp 19512, importado do portal em 16/09).
+- **Tickets da AIVA:** o resumo "🎫 Tickets da AIVA — novidades" vai só pra Aldo e Nei; o lojista só é avisado
+  quando o ticket vira `resolvido`. O Aldo cogitou a VictorIA parar de abrir ticket e só encaminhar ao suporte da
+  AIVA, e **cancelou: nada muda até conversar com a AIVA**. Pontos pra conversa: qual é o canal de suporte do
+  lojista; o que ainda vai por ticket (a AIVA disse painel = formulário, repasse = chamado na central + print, o
+  que contraria a regra de 13/10); tickets abertos 1211 e 1212 (Dolfimports, `aguardando_parceiro`), 1214 (RID 8277,
+  sem lead), 1193 (AF Celulares, fechado sem solução).
+- **Em aberto (Aldo):** levar os grupos A/C/D à reunião de 03/12; decidir o fluxo de tickets depois dela; avisar
+  ou não a Dolfimports; os 6 CNPJs do Nei fora da base; pendências da manhã (3 cards do mesmo sócio, 20 CNPJs em
+  mais de um lead, 2 leads sem prova de nome, frase "os dois aprovados").
+- **Como retomar:** os scripts da análise ficaram no scratchpad da sessão (pode ter sido apagado). Recriar:
+  Gmail `from:iury.barbosa@ume.com.br` (entrada + lixeira) × `sdr_registros_cnpj` × primeiro `aiva_loja_pre_aprovada`
+  em `sdr_mensagens` (`enviado_em`) × `/onboardings` (`created_at` em UTC; lote no minuto 38).
+
 ## 01/12/2026 — Top Case: lembrete de biometria depois do aviso "biometria aprovada" (lead com 2 CNPJs)
 
 - Caso (opp 10125, lead 5517992009197): o lead tem dois CNPJs. A filial 39.748.060/0001-22 já estava aprovada no
