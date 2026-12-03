@@ -8,7 +8,7 @@ import type { Mensagem } from '@/lib/supabase'
 import { removeFonesNaoOficiais, contextoDeData } from '@/lib/text'
 import { readFileSync } from 'fs'
 import { join } from 'path'
-import { parseRespostaJson } from './claude-json'
+import { parseRespostaJson, extrairObjetoJson, turnosDeCorrecao } from './claude-json'
 import { INSTRUCAO_VARIANTE_B } from '@/lib/teste-abertura'
 
 function loadEnvKey(key: string): string | undefined {
@@ -973,25 +973,33 @@ export async function processarMensagem(
   // depois dos breakpoints de cache: não invalida o prefixo cacheado
   systemBlocks.push({ type: 'text', text: FORMATO_JSON })
 
-  const response = await callClaudeWithRetry({
+  const pedido = {
     model: 'claude-sonnet-4-6',
     // 3000 (era 1024): respostas com motivo_humano longo — ex. lista de
     // colaboradores de várias lojas (caso Zé do Celular 2026-08-05) — estouravam
     // o teto e o JSON vinha truncado/inválido, derrubando o turno inteiro.
     max_tokens: 3000,
     system: systemBlocks,
-    messages,
-  }, 'processarMensagem')
-
-  const text = response.content
+  }
+  const textoDe = (r: Anthropic.Message) => r.content
     .filter((b) => b.type === 'text')
     .map((b) => (b as Anthropic.TextBlock).text)
     .join('')
 
-  // Parse do JSON — sem prefill, a resposta já vem com o "{"; se vier sem, completa
-  const fullJson = text.includes('{') ? text : `{${text}`
-  const jsonMatch = fullJson.match(/\{[\s\S]*\}/)
-  if (!jsonMatch) {
+  let text = textoDe(await callClaudeWithRetry({ ...pedido, messages }, 'processarMensagem'))
+  let jsonBruto = extrairObjetoJson(text)
+
+  // Texto puro em vez de JSON (03/12/2026, caso KMP): pede UMA vez, na hora, pra reenviar no
+  // formato — em vez de derrubar o turno e mandar o fallback ao lojista. Detalhe em turnosDeCorrecao.
+  if (!jsonBruto) {
+    const correcao = turnosDeCorrecao(text)
+    if (correcao.length) {
+      console.warn('[claude-json] resposta veio em texto puro — pedindo o reenvio em JSON')
+      text = textoDe(await callClaudeWithRetry({ ...pedido, messages: [...messages, ...correcao] }, 'processarMensagem.formato'))
+      jsonBruto = extrairObjetoJson(text)
+    }
+  }
+  if (!jsonBruto) {
     throw new Error(`Claude não retornou JSON válido: ${text.substring(0, 200)}`)
   }
   // Parse TOLERANTE: o modelo às vezes escreve a quebra de parágrafo como
@@ -1000,7 +1008,7 @@ export async function processarMensagem(
   // lojista recebia "estou com volume alto de atendimentos", que é mentira).
   // Só conserta caractere de controle dentro de string, que nunca é válido;
   // defeito de verdade (JSON truncado, aspas abertas) continua estourando.
-  const { valor: parsed, consertado } = parseRespostaJson<ClaudeResponse>(jsonMatch[0])
+  const { valor: parsed, consertado } = parseRespostaJson<ClaudeResponse>(jsonBruto)
   if (consertado) console.warn('[claude-json] resposta tinha caractere de controle cru na string — escapado e recuperado')
 
   // Defesa contra telefone ALUCINADO (bug 2026-07-14: VictorIA inventou

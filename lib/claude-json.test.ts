@@ -1,6 +1,6 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { parseRespostaJson, escaparControlesEmStrings } from './claude-json.ts'
+import { parseRespostaJson, escaparControlesEmStrings, extrairObjetoJson, turnosDeCorrecao } from './claude-json.ts'
 
 const N = String.fromCharCode(10)   // newline cru
 const T = String.fromCharCode(9)    // tab cru
@@ -70,4 +70,29 @@ test('mensagem longa com vários parágrafos crus', () => {
   )
   assert.equal(r.valor.mensagem, corpo)
   assert.equal(r.valor.acionar_humano, false)
+})
+
+// 03/12/2026: sem o prefill (Sonnet 4.6), o modelo às vezes responde em texto puro. Caso KMP:
+// a resposta estava pronta, sem "{", e o lojista recebeu "volume alto de atendimentos".
+test('extrairObjetoJson: acha o objeto, com ou sem texto em volta', () => {
+  assert.equal(extrairObjetoJson('{"mensagem":"oi"}'), '{"mensagem":"oi"}')
+  assert.equal(extrairObjetoJson('Claro!\n```json\n{"mensagem":"oi"}\n```'), '{"mensagem":"oi"}')
+})
+
+test('extrairObjetoJson: texto puro (sem objeto) devolve null', () => {
+  assert.equal(extrairObjetoJson('Que ótimo, Karoline! Aproveitar cada oportunidade é o caminho certo.'), null)
+  assert.equal(extrairObjetoJson(''), null)
+  assert.equal(extrairObjetoJson('resposta com { solto e sem fechar'), null)
+})
+
+test('turnosDeCorrecao: devolve a resposta em texto ao modelo e termina em turno do usuário', () => {
+  const t = turnosDeCorrecao('Que ótimo, Karoline!')
+  assert.equal(t.length, 2)
+  assert.deepEqual(t[0], { role: 'assistant', content: 'Que ótimo, Karoline!' })
+  assert.equal(t[1].role, 'user') // o Sonnet 4.6 recusa (400) conversa terminada em assistant
+  assert.match(t[1].content, /JSON/)
+})
+
+test('turnosDeCorrecao: resposta vazia não vira turno de assistant (a API recusa conteúdo vazio)', () => {
+  assert.equal(turnosDeCorrecao('   ').length, 0)
 })

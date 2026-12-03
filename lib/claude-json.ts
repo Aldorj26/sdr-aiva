@@ -76,3 +76,31 @@ export function parseRespostaJson<T>(bruto: string): ResultadoParse<T> {
     throw erroOriginal
   }
 }
+
+/**
+ * Recorta o objeto JSON da resposta do modelo (do primeiro "{" ao último "}").
+ * Devolve null quando não há objeto — é o caso do texto puro (03/12/2026).
+ */
+export function extrairObjetoJson(texto: string): string | null {
+  return texto.match(/\{[\s\S]*\}/)?.[0] ?? null
+}
+
+/**
+ * Turnos pra pedir ao modelo, NA MESMA HORA, que reenvie no formato a resposta que
+ * ele escreveu em texto puro. Desde 30/11/2026 (Sonnet 4.6, sem prefill) isso
+ * acontecia ~10x/dia: a resposta estava pronta e boa, mas sem JSON o turno caía e o
+ * lojista recebia "volume alto de atendimentos" (35 erros em 20 lojas até 03/12).
+ * Termina em turno `user` porque o 4.6 recusa conversa terminada em `assistant`.
+ * Resposta vazia → sem turnos (a API recusa conteúdo vazio; quem chama trata como erro).
+ */
+export function turnosDeCorrecao(textoPuro: string): { role: 'assistant' | 'user'; content: string }[] {
+  if (!textoPuro.trim()) return []
+  return [
+    { role: 'assistant', content: textoPuro },
+    {
+      role: 'user',
+      content:
+        '[INSTRUÇÃO DO SISTEMA — FORMATO] A sua resposta acima veio em texto puro e por isso NÃO foi enviada ao lojista. Reenvie AGORA a mesma resposta como o objeto JSON descrito no system: o texto acima vai no campo "mensagem" e os demais campos são preenchidos conforme as regras. O primeiro caractere é "{" e o último é "}". Nada antes, nada depois.',
+    },
+  ]
+}
