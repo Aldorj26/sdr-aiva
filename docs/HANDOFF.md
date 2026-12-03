@@ -3,6 +3,20 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 03/12/2026 — VictorIA respondendo em texto puro (erro "não retornou JSON válido")
+
+- **Causa:** desde a troca pro `claude-sonnet-4-6` sem prefill (30/11, `4039303`) o modelo às vezes ignora o
+  `FORMATO_JSON` e responde em texto puro. O turno caía, o lojista recebia "volume alto de atendimentos" e saía o
+  alerta "Erro ao processar mensagem". 35 erros em 20 lojas de 30/11 a 03/12 (caso trazido: KMP).
+- **Publicado (`49ac310`, deploy ok):** texto puro → o turno devolve o texto ao modelo e pede o JSON uma vez
+  (`turnosDeCorrecao` em `lib/claude-json.ts`, usado em `lib/claude.ts`). Só cai no fallback se a segunda também
+  falhar. `test:json` 13/13, `tsc` limpo. **Não provado contra a API real:** conferir em `sdr_mensagens` se os
+  `CLAUDE_ERR` de "não retornou JSON válido" pararam depois de 03/12 10h15 BRT (log novo: `[claude-json] resposta
+  veio em texto puro`).
+- **Em aberto (Aldo):** Cell Haus (INTERESSADO, `[REPROCESS_ESGOTADO]`) sem resposta desde 01/12 14h21 a uma
+  pergunta sobre boletos: clicar em Reprocessar no card. As outras 19 lojas se recuperaram sozinhas.
+- `scripts/sonda-api-aiva.mjs` segue modificado e fora do commit (já estava antes desta sessão).
+
 ## 02/12/2026 — plano pro Maurício (reunião 03/12 14h) e consulta da Bw10 Repair
 
 - **Nenhum código, prompt ou automação mudou.** Nada enviado a lojista, time ou AIVA.
