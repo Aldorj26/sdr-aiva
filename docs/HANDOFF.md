@@ -3,6 +3,24 @@
 > Leia ao abrir a sessão; atualize ao encerrar (`/handoff`). Estado ATUAL, não log: o log é o git e
 > `docs/HISTORICO-OPERACAO-AIVA.md`. Push na `main` = deploy em produção.
 
+## 04/12/2026 — tela "Cadastro de Interesse" (lojas que caem no formulário errado)
+
+- **Relatório:** `../listas/lojas-cadastro-de-interesse-aiva-2026-12-03.xlsx`. 26 lojas caíram no "Cadastro de
+  Interesse" (ago–nov); 21 enviaram. Sem loja criada: CerqueiraCell, Smartcell (Pereira Barreto), SmartCell
+  (Joinville), Prime Cell, Pixelsmartphones, Conserta Center. Conferir RID: LeanDroid, Gean do celular.
+  Fonte: leitura da VictorIA + texto do lojista (os prints não foram reabertos; o painel pede senha).
+- **Publicado (`361e864`):** as telas "Cadastro de Interesse" / "Obrigado pelo interesse!" deixaram de ser "começo
+  do fluxo". A VictorIA não manda preencher, clicar em "Enviar Interesse" nem reabrir o link; aciona o time na
+  primeira vez (`dificuldade_onboarding_caf`, relato em texto basta). Portal em biometria: segue a etapa, sem
+  acionar. Mexido em `prompts/aiva.ts` (Fase 4 + EXCEÇÃO 5 da regra 📸) e 3 trechos de `lib/claude.ts`.
+  Correção da curadoria do TH Multimarcas (`8734b248…`) reescrita no banco pra não ensinar o contrário.
+- **Não provado:** revisor rodou antes dos últimos ajustes e não foi repetido; sem teste contra a API real.
+  A frase "o link cai nele quando a AIVA não abre o cadastro completo pro CNPJ" é leitura do Aldo, não confirmada
+  pela AIVA.
+- **Em aberto (Aldo):** texto de `dificuldade_onboarding_caf` em `lib/atendimento-orientacao.ts` não diz ao Nei que
+  é a AIVA quem libera; `cobranca-formulario` segue oferecendo reenviar o link a quem está preso na tela; levar as
+  6 lojas sem loja criada à AIVA.
+
 ## 03/12/2026 — VictorIA respondendo em texto puro (erro "não retornou JSON válido")
 
 - **Causa:** desde a troca pro `claude-sonnet-4-6` sem prefill (30/11, `4039303`) o modelo às vezes ignora o
